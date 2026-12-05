@@ -4,7 +4,7 @@
   "moqi_moe.dict.yaml": "sha256:88c8fdfa77e56e331b8c462fa4ccec9f12ed0f08eb4c78eecfe1fb07cf238fae",
   "pro-moqi-fuzhu-dicts": "sha256:71a51c110c5dcae1e5005877dff9ed93a8aa5d0dc8e0e3dbd0492b3118ef040e",
   "rime-wanxiang-moqi-fuzhu": "sha256:6b6a981fd30c5ffe763d58ed499b24bf8c581b58bb718e69e1289df29166f26d",
-  "theme-fonts": "sha256:036f89a272be959ffac5efc47f26479911c4035da459512e2afa66fc8c9d6fa1",
-  "wanxiang-lts-zh-hans.gram": "sha256:e9ddd501b7d536bc5ea1346f8f900ae49a719a05be349e0a17cb27e717143ca5",
+  "theme-fonts": "sha256:b3acf2bb3a575ba52f3d2009c939674b89844b5b8d66eb59a71ec69a7e09b10e",
+  "wanxiang-lts-zh-hans.gram": "sha256:f01ab9c6343840d5e0a65f1397e1150e6d82a4c4521070a5264dfd7d59fe6aa7",
   "wanxiang_yoemin": "398748ccdf7deef713a6cfa30e087d2e262e1010"
 }
