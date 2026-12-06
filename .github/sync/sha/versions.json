@@ -1,10 +1,10 @@
 {
   "moegirl.pro.dict.yaml": "4d01edc482b2e805ad57d1f98cbc56b53a4fd466",
-  "momo-dicts-pro": "21db9b836f7558949aca16add3b85e496b3b85af",
+  "momo-dicts-pro": "a53b2c1b7618e1b7688332e0e52888a18093ce9e",
   "moqi_moe.dict.yaml": "sha256:88c8fdfa77e56e331b8c462fa4ccec9f12ed0f08eb4c78eecfe1fb07cf238fae",
   "pro-moqi-fuzhu-dicts": "sha256:71a51c110c5dcae1e5005877dff9ed93a8aa5d0dc8e0e3dbd0492b3118ef040e",
-  "rime-wanxiang-moqi-fuzhu": "sha256:6b6a981fd30c5ffe763d58ed499b24bf8c581b58bb718e69e1289df29166f26d",
-  "theme-fonts": "sha256:b3acf2bb3a575ba52f3d2009c939674b89844b5b8d66eb59a71ec69a7e09b10e",
-  "wanxiang-lts-zh-hans.gram": "sha256:f01ab9c6343840d5e0a65f1397e1150e6d82a4c4521070a5264dfd7d59fe6aa7",
+  "rime-wanxiang-moqi-fuzhu": "sha256:bbd87506026774a74c3dd4ee24b93ac4186588f089c27e6a917650dab6865af4",
+  "theme-fonts": "sha256:4c169426d6fa58e9d66adcefd44ab36503314a891c96823389026359dfe0b55e",
+  "wanxiang-lts-zh-hans.gram": "sha256:09f39924b91a5b5b51dd14da7b0c5af8cc912964020f06200885fd22ee125cd5",
   "wanxiang_yoemin": "398748ccdf7deef713a6cfa30e087d2e262e1010"
 }
