@@ -18,7 +18,7 @@ return function(opts)
     keys = {
       key(merge(S.num, key {
         click = "KeyboardNumber",
-        label_symbol = { { text = "ic@calculator-variant" } },
+        label_symbol = { { text = "ic@calculator_variant" } },
         popup = { "Calculator", "LiquidHistory", "LiquidEmoji", "ThemeReload", "Deploy" },
         has_menu = "Tab",
         width = 0.15,
@@ -29,7 +29,7 @@ return function(opts)
         label_symbol = { { text = "'", scale = 1.5 } },
         long_click = "/",
         swipe_up = "'",
-        hint = { { text = "ic@lightbulb-outline" } },
+        hint = { { text = "ic@lightbulb_outline" } },
         swipe_down = "HintSwitch",
         has_menu = "Semicolon",
         width = 0.11
@@ -39,7 +39,7 @@ return function(opts)
         click = ",",
         long_click = "[",
         swipe_up = "[",
-        hint = { { text = "ic@palette-swatch-outline" } },
+        hint = { { text = "ic@palette_swatch_outline" } },
         swipe_down = "ThemeList",
         width = 0.1,
         key_text_size = func_key_text_size,
@@ -59,7 +59,7 @@ return function(opts)
         click = ".",
         long_click = "]",
         swipe_up = "]",
-        hint = { { text = "ic@list-box-outline" } },
+        hint = { { text = "ic@list_box_outline" } },
         swipe_down = "SchemeList",
         width = 0.1,
         key_text_size = func_key_text_size,
@@ -67,7 +67,7 @@ return function(opts)
       })),
       key(merge(S.switch, key {
         click = opts.mode_switch and "ModeSwitch" or "Keyboard45Eng",
-        label_symbol = { { text = "ic@keyboard-settings-outline" } },
+        label_symbol = { { text = "ic@keyboard_settings_outline" } },
         long_click = "KeyboardList",
         hint = { { text = "ic@web" } },
         swipe_down = "IMESwitch",

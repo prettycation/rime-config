@@ -244,7 +244,7 @@ class IntegrationTests(unittest.TestCase):
         self.run_main()
         self.assertFalse(json.loads(Path("result.json").read_text())["changed"])
         self.assertEqual(len([u for u in self.urls if not u.startswith("https://api.")]), download_count)
-        self.assertTrue(Path("themes/fonts/upstream-licenses/carlsonfont/themes/fonts/NOTICE.txt").exists())
+        self.assertTrue(Path("themes/fonts/upstream-licenses/carlsonfont/app/src/main/assets/bamboo-themes/fonts/NOTICE.txt").exists())
         self.assertTrue(Path("themes/fonts/upstream-licenses/plangothic/release-archive/bundle/NOTICE.txt").exists())
         self.assertEqual(len(list(Path("themes/fonts").glob("*.ttf"))) + len(list(Path("themes/fonts").glob("*.otf"))), 6)
 

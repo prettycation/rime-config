@@ -1,8 +1,8 @@
-# 灵韵输入法配置
+# 苍竹输入法配置
 
-面向 [灵韵输入法（LyraIME）](https://github.com/Carlson24/LyraIME) 的个人 Rime 配置，包含 **万象 Pro 小鹤双拼、鸢鸣万象李氏三拼、共享词库与语言模型，以及 NekoCatppuccin 主题**。
+面向 [苍竹输入法（BambooIME）](https://github.com/renwei0416-maker/BambooIME) 的个人 Rime 配置，包含 **万象 Pro 小鹤双拼、鸢鸣万象李氏三拼、共享词库与语言模型，以及 NekoCatppuccin 主题**。
 
-[下载 Nightly](https://github.com/prettycation/rime-config/releases/tag/nightly) · [查看自动更新](https://github.com/prettycation/rime-config/actions/workflows/sync-assets-to-webdav.yml) · [万象官方文档](https://amzxyz.github.io/rime-wanxiang/)
+[下载 Nightly](https://github.com/prettycation/rime-config/releases/tag/bamboo-nightly) · [查看自动更新](https://github.com/prettycation/rime-config/actions/workflows/sync-assets-to-webdav.yml) · [万象官方文档](https://amzxyz.github.io/rime-wanxiang/)
 
 > **主题来源**：本仓库主题修改自 [Carlson24/rime-config](https://github.com/Carlson24/rime-config) 的 NekoCatppuccin，原作者 Carlson24（鹤衔春雪），在其基础上调整布局、样式与资源配置。
 
@@ -15,7 +15,7 @@
 | `wanxiang/` | 万象 Pro ：小鹤双拼、小鹤提权与飞键；另启用万象英文方案            |
 | `yoemin/`   | 鸢鸣万象                                                           |
 | `shared/`   | 扩展词典入口、Pro 词库、尖音词库、额外词库、万象语言模型与共享配置 |
-| `themes/`   | NekoCatppuccin / NekoCatppuccinPad 主题、Lua 模块、字体及背景资源  |
+| `themes/`   | NekoCatppuccin / NekoCatppuccinPad 主题、Lua 模块及字体  |
 | `.github/`  | 上游资源更新、WebDAV 同步与 Nightly 发布工作流                     |
 
 本仓库万象 Pro 采用小鹤双拼，构建时主要词库取自 [yuanz-12/momo](https://github.com/yuanz-12/momo) 的**魔改墨奇码**，不能直接按原版墨奇码理解全部拆分。
@@ -24,44 +24,44 @@
 
 ### 1. 下载组装包，而不是源码 ZIP
 
-推荐从 [Nightly Release](https://github.com/prettycation/rime-config/releases/tag/nightly) 下载：
+推荐从 [Nightly Release](https://github.com/prettycation/rime-config/releases/tag/bamboo-nightly) 下载：
 
 | 文件                                                                                                                           | 用途                          |
 | ------------------------------------------------------------------------------------------------------------------------------ | ----------------------------- |
-| [LyraIME-nightly.zip](https://github.com/prettycation/rime-config/releases/download/nightly/LyraIME-nightly.zip)               | Actions 组装的配置与资源包    |
-| [LyraIME-nightly.zip.sha256](https://github.com/prettycation/rime-config/releases/download/nightly/LyraIME-nightly.zip.sha256) | 对应压缩包的 SHA-256 校验文件 |
+| [BambooIME-nightly.zip](https://github.com/prettycation/rime-config/releases/download/bamboo-nightly/BambooIME-nightly.zip)               | Actions 组装的配置与资源包    |
+| [BambooIME-nightly.zip.sha256](https://github.com/prettycation/rime-config/releases/download/bamboo-nightly/BambooIME-nightly.zip.sha256) | 对应压缩包的 SHA-256 校验文件 |
 
 将两个文件放在同一目录，可在支持 `sha256sum` 的环境中校验：
 
 ```sh
-sha256sum -c LyraIME-nightly.zip.sha256
+sha256sum -c BambooIME-nightly.zip.sha256
 ```
 
-仓库主要保存个人定制文件，方案本体、Lua 脚本、词库和模型由 Actions 补齐。GitHub 的 **Code → Download ZIP** 和 Release 中自动生成的 **Source code** 都不等同于 `LyraIME-nightly.zip`，不能据此认为运行资源已经完整。
+仓库主要保存个人定制文件，方案本体、Lua 脚本、词库和模型由 Actions 补齐。GitHub 的 **Code → Download ZIP** 和 Release 中自动生成的 **Source code** 都不等同于 `BambooIME-nightly.zip`，不能据此认为运行资源已经完整。
 
-Nightly 是滚动更新的预发布版本：同一个 `nightly` 标签会被重建，不是历史版本存档。建议保留最近一次正常使用的压缩包，方便回退。
+Nightly 是滚动更新的预发布版本：同一个 `bamboo-nightly` 标签会被重建，不是历史版本存档。旧灵韵 [Nightly](https://github.com/prettycation/rime-config/releases/tag/nightly) 与原 WebDAV 目录保留；首次正式发布时创建 `lyraime-final` 源码标签。建议保留最近一次正常使用的压缩包，方便回退。
 
-### 2. 放入灵韵用户数据目录
+### 2. 放入苍竹用户数据目录
 
-先安装支持本仓库 Lua 主题与方案包结构的 [LyraIME](https://github.com/Carlson24/LyraIME)，并完成数据备份。
+先安装 [BambooIME v4.2.4](https://github.com/renwei0416-maker/BambooIME/releases/tag/v4.2.4) 或已验证兼容的后续版本（Android 10+、arm64），并完成数据备份。苍竹与灵韵的应用包名不同，可以并存测试。
 
-将组装包中的内容解压到**灵韵设置中指定的用户数据目录**。当前灵韵源码的默认目录为共享存储下的 `Documents/LyraIME/`；自定义目录或调试版可能不同，以应用设置为准。
+将组装包中的内容解压到**苍竹设置中指定的用户数据目录**。苍竹 v4.2.4 默认目录为共享存储下的 `Documents/BambooIME/`；自定义目录或调试版可能不同，以应用设置为准。
 
-解压后应保持以下同级关系，不要额外套一层 `rime-config-main/` 或 `LyraIME-nightly/`：
+解压后应保持以下同级关系，不要额外套一层 `rime-config-main/` 或 `BambooIME-nightly/`：
 
 ```text
-<灵韵用户数据目录>/
+<苍竹用户数据目录>/
 ├── shared/
 ├── wanxiang/
 ├── yoemin/
 └── themes/
 ```
 
-灵韵将 `wanxiang/`、`yoemin/` 分别作为方案包目录，`shared/` 作为共享数据目录，`themes/` 作为用户主题目录。**不要把两个方案包的文件直接混合到同一个目录**，否则同名配置与脚本可能相互覆盖。
+苍竹将 `wanxiang/`、`yoemin/` 分别作为方案包目录，`shared/` 作为共享数据目录，`themes/` 作为用户主题目录。**不要把两个方案包的文件直接混合到同一个目录**，否则同名配置与脚本可能相互覆盖。
 
 ### 3. 选择方案并重新部署
 
-在灵韵的方案管理中确认方案包已被识别，选择需要的方案并执行重新部署：
+在苍竹的方案管理中确认方案包已被识别，选择需要的方案并执行重新部署：
 
 | 方案包     | 本仓库默认启用的方案 ID            |
 | ---------- | ---------------------------------- |
@@ -70,9 +70,13 @@ Nightly 是滚动更新的预发布版本：同一个 `nightly` 标签会被重�
 
 正常组装的方案包中应包含 `default.yaml` 和对应的 `*.schema.yaml`。若应用无法识别方案包，先检查是否误用了源码 ZIP、漏解压资源，或目录多嵌套了一层。
 
-主题需选择 `NekoCatppuccin` 或 `NekoCatppuccinPad`。`themes/fonts/` 与 `themes/backgrounds/` 依赖的字体与背景资源需要单独下载。
+主题需选择用户目录中的 `NekoCatppuccin` 或 `NekoCatppuccinPad`（同名用户主题优先于内置主题），选择灰白或灰黑；如始终使用灰黑，关闭跟随系统明暗模式并选择 `default_dark`。组装包已包含字体，不需要另外下载思无邪背景。若曾在苍竹主题样式页编辑同名主题，先备份并在应用内恢复主题默认样式，防止旧 JSON 覆盖层影响结果。
 
-> 本仓库主要面向灵韵。其他 Rime 前端可参考方案配置，但需要自行适配目录、引擎与 Lua 依赖；这里的 Lua 主题不能直接当作小狼毫、鼠须管或普通 Trime YAML 主题使用。
+迁移时建议使用独立的苍竹用户目录，不要将灵韵整个目录直接覆盖过去。先验证部署、输入和字形，再另行迁移用户词典与自定义短语；不要在首次验证时使用苍竹的自动拼写方案向导覆盖本仓库自定义拼写规则。旧灵韵目录及其用户词典保持不变。
+
+PR 验证通过后，可从对应 Actions 的 `BambooIME-preview` artifact 下载完整测试 ZIP（外层 artifact ZIP 需先解压）；无需等正式发布，也不会影响 WebDAV。
+
+> 本仓库主要面向苍竹。其他 Rime 前端可参考方案配置，但需要自行适配目录、引擎与 Lua 依赖；这里的 Lua 主题不能直接当作小狼毫、鼠须管或普通 Trime YAML 主题使用。
 
 ## 目录与配置入口
 
@@ -107,7 +111,6 @@ Nightly 是滚动更新的预发布版本：同一个 `nightly` 标签会被重�
     ├── NekoCatppuccinPad.lua
     ├── lib/nekocat/
     ├── fonts/
-    ├── backgrounds/
     └── doc/theme-dsl.lua
 ```
 
@@ -238,18 +241,18 @@ patch:
 
 ## NekoCatppuccin 主题
 
-主题基于 [Carlson24/rime-config](https://github.com/Carlson24/rime-config) 修改，使用灵韵的 Lua 主题 DSL。共享实现位于 [`themes/lib/nekocat/`](themes/lib/nekocat/)。
+主题基于 [Carlson24/rime-config](https://github.com/Carlson24/rime-config) 修改，使用苍竹 v4.2.4 兼容的灵韵 Lua 主题 DSL。共享实现位于 [`themes/lib/nekocat/`](themes/lib/nekocat/)。
 
 | 入口                                                    | 配置差异                                       |
 | ------------------------------------------------------- | ---------------------------------------------- |
 | [`NekoCatppuccin.lua`](themes/NekoCatppuccin.lua)       | 常规布局尺寸，竖屏键盘高度配置为 270           |
 | [`NekoCatppuccinPad.lua`](themes/NekoCatppuccinPad.lua) | 较高的竖屏键盘与候选区，竖屏键盘高度配置为 295 |
 
-主题包含候选区、工具栏、预设按键、文字键盘与符号面板。工具栏提供语音、剪贴板、编辑、撤销／重做、悬浮与单手模式等入口；实际能力由灵韵应用提供。
+主题包含候选区、工具栏、预设按键、文字键盘与符号面板。工具栏提供语音、剪贴板、编辑、撤销／重做、悬浮与单手模式等入口；保留原有键位和符号面板，并增加苍竹原生符号、语音工具栏入口；在设置键盘中长按「开关」或「设置」可访问手写、OCR、AI 等苍竹面板。实际能力及权限由苍竹应用提供。
 
 文字键盘模块包括小鹤／自然码提示布局、部分多键位布局，以及鸢鸣万象和李氏三拼动态键盘。**主题中存在某种布局，不代表当前方案已经启用相应拼写规则；更换键盘外观不会自动把小鹤双拼变成李氏三拼。**
 
-当前配色模块默认选择“灰白／灰黑”，并包含“彩虹”等思无邪系列移植配色。主题名称沿用 NekoCatppuccin，但配色与背景不只包含原始 Catppuccin 风格；相关来源也保留在配色文件注释中。
+只保留灰白（`default`）和灰黑（`default_dark`），沿用原候选文字强调色及主题尺寸，参考苍竹原生纯色绘制方式替换思无邪九宫格位图。灰黑键面和边框颜色为新的纯色近似值，并非原图逐像素复刻。李氏三拼原静态布局保留，另提供 `lssp_b1_dynamic` 可选动态布局，15 个第二码和 225 个第三码模板均保留。
 
 定制入口：
 
@@ -261,9 +264,9 @@ patch:
 | `themes/lib/nekocat/preset_keys.lua`     | 预设按键行为               |
 | `themes/lib/nekocat/toolbar.lua`         | 工具栏入口                 |
 | `themes/lib/nekocat/liquid_keyboard.lua` | 符号与扩展面板             |
-| `themes/fonts/`、`themes/backgrounds/`   | 字体、图标字形与背景资源   |
+| `themes/fonts/`                          | 字体、图标字形   |
 
-主题 DSL 可参考仓库中的 [`themes/doc/theme-dsl.lua`](themes/doc/theme-dsl.lua)。出现按键图标方框、字体缺失或背景异常时，先检查资源是否完整及路径是否保持一致。
+主题 DSL 以 [苍竹 v4.2.4 文档](https://github.com/renwei0416-maker/BambooIME/blob/v4.2.4/doc/theme-dsl.lua) 为准；仓库内原 DSL 注释仅供历史参考。出现按键图标方框、字体缺失或背景异常时，先检查组装包、字体路径和应用版本。
 
 ## 自动更新与发布
 
@@ -278,17 +281,19 @@ patch:
 | [amzxyz/rime-wanxiang](https://github.com/amzxyz/rime-wanxiang)         | 最新 Release 的 `rime-wanxiang-moqi-fuzhu.zip` | 补齐 `wanxiang/`；排除上游 `dicts/` 与 `custom/`                              |
 | [yuanz-12/wanxiang_yoemin](https://github.com/yuanz-12/wanxiang_yoemin) | `main` 分支                                    | 补齐 `yoemin/`；排除上游 `wan.extended.dict.yaml`                             |
 
+CarlsonFont 从苍竹 v4.2.4 对应固定提交的内置字体中获取，保留原作者署名及字体元数据；其他字体来源不变。
+
 下载完成后，工作流恢复本仓库已被 Git 跟踪的文件，再进行同步和打包：**上游补齐资源，本仓库保留个人定制**。
 
 资源版本记录保存在 [`.github/sync/sha/versions.json`](.github/sync/sha/versions.json)。它可能保留历史键名；当前实际下载来源应以上表及工作流中的有效任务为准，而不是仅看版本记录或旧版 Release Notes。
 
 ### 触发与产物
 
-定时任务计划在每天 **02:00 UTC（北京时间 10:00）** 运行；也支持手动运行，以及向 `main`、`CI/**`、`develop/**`、`fix/**` 分支推送时运行。
+定时任务计划在每天 **02:00 UTC（北京时间 10:00）** 运行；也支持手动运行，以及向 `main` 推送时运行。PR 通过独立的只读验证流程组装测试包。
 
-工作流使用版本记录与下载缓存检查上游变化，按条件同步到 WebDAV 的 `LyraIME/`。版本变化时提交版本记录，下载的整套资源不因此全部提交回 Git。
+工作流使用版本记录与下载缓存检查上游变化，按条件同步到 WebDAV 的 `BambooIME/`。版本变化时提交版本记录，下载的整套资源不因此全部提交回 Git。
 
-Nightly 仅在 `main` 分支发布：定时运行、推送到 `main`，或手动勾选 `force_nightly` 时触发发布逻辑。产物为配置 ZIP 和 SHA-256 校验文件，旧的 `nightly` Release 与标签会被替换。
+Nightly 仅在 `main` 分支发布：定时运行、推送到 `main`，或手动勾选 `force_nightly` 时触发发布逻辑。产物为配置 ZIP 和 SHA-256 校验文件，仅替换 `bamboo-nightly` Release 与标签，旧灵韵 `nightly` 不受影响。
 
 ### Fork 后配置
 
@@ -304,9 +309,9 @@ Nightly 仅在 `main` 分支发布：定时运行、推送到 `main`，或手动
 
 **同步安全提示：**
 
-- 工作流使用 `rclone sync`，目标为 `webdav:LyraIME`。它会镜像构建目录，可能删除远端目标中不在源目录、且未被排除的文件。该目录应专用于配置分发，不要与手机备份、个人用户词典或其他资料混用。
-- 当前匹配的不同分支共用同一 WebDAV 目标，并没有独立测试目录。测试分支也可能覆盖远端配置；需要隔离时，应先修改工作流。
-- 当前流程没有“缺少 WebDAV 凭据就自动跳过”的独立保护，WebDAV 步骤失败可能阻止后续发布。只需要 GitHub Release 时，请先调整同步逻辑，不要直接照搬工作流运行。
+- 工作流使用 `rclone sync`，目标为 `webdav:BambooIME`。它会镜像构建目录，可能删除远端目标中不在源目录、且未被排除的文件。该目录应专用于配置分发，不要与手机备份、个人用户词典或其他资料混用。
+- 仅 main 分支允许写入 WebDAV 和发布正式 Nightly；PR 验证无 WebDAV 凭据、不提交版本或发布 Release。旧 `LyraIME/` 目录不会被同步。
+- 三项 WebDAV 凭据均未配置时跳过 WebDAV；仅配置部分凭据会报错。该目录仅用于静态资源分发，并非苍竹的用户词典 WebDAV 同步目录。
 
 ## 定制与排错
 
@@ -322,7 +327,7 @@ Nightly 仅在 `main` 分支发布：定时运行、推送到 `main`，或手动
 | 共享配置修改后无变化       | 方案是否实际 `__include` 了该节点；是否修改了当前启用的方案包                    |
 | 自定义短语无候选           | 最终 `custom_phrase/user_dict`、文件名、Tab 分隔与文件编码是否一致               |
 | 更新后开关状态不对         | 对照上游 `switches` 顺序核对 `@数字`，并查看部署后的最终配置                     |
-| 主题空白、缺图或图标变方框 | Lua 模块、字体、背景是否一起保留；当前灵韵版本是否支持主题 DSL                   |
+| 主题空白、缺图或图标变方框 | Lua 模块、字体是否完整；苍竹版本是否兼容主题 DSL                   |
 
 部署后的最终配置通常位于当前方案包的 `build/` 中。排查时结合日志检查 `build/*.schema.yaml`，不要只依据源码中的某一行或注释判断配置已经生效。
 
@@ -333,6 +338,7 @@ Nightly 仅在 `main` 分支发布：定时运行、推送到 `main`，或手动
 | 项目                                                                                    | 致谢内容                              |
 | --------------------------------------------------------------------------------------- | ------------------------------------- |
 | [Rime](https://github.com/rime)                                                         | 输入法引擎与配置生态                  |
+| [renwei0416-maker/BambooIME](https://github.com/renwei0416-maker/BambooIME) | 当前 Android 输入法及主题适配参考 |
 | [Carlson24/LyraIME](https://github.com/Carlson24/LyraIME)                               | 灵韵 Android 输入法与 Lua 主题系统    |
 | [Carlson24/rime-config](https://github.com/Carlson24/rime-config)                       | 本仓库 NekoCatppuccin 主题的修改来源  |
 | [amzxyz/rime-wanxiang](https://github.com/amzxyz/rime-wanxiang)                         | 万象方案、配套脚本与配置文档          |
@@ -342,6 +348,6 @@ Nightly 仅在 `main` 分支发布：定时运行、推送到 `main`，或手动
 | [arsenali/rime-triple-pinyin-lssp](https://github.com/arsenali/rime-triple-pinyin-lssp) | 鸢鸣万象所基于的李氏三拼音码          |
 | [gaboolic/moqima-tables](https://github.com/gaboolic/moqima-tables)                     | momo 所参考的原版墨奇拆分码表         |
 
-此外，主题中的思无邪系列移植配色、背景、字体与图标等资源，其来源说明以对应文件注释和上游项目为准。
+此外，原灰白／灰黑配色的移植来源、字体与图标等资源，其来源说明以对应文件注释和上游项目为准。
 
 主题入口文件声明 `GPL-3.0-or-later`。上游方案、词库、模型、字体和图片等资源各自保留其作者信息与许可；本仓库的汇集和定制不改变这些资源的归属，也不意味着所有文件统一采用同一种许可证。使用或再分发时，请保留相应署名和许可声明。

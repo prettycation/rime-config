@@ -23,8 +23,8 @@ local keyboard = keyboard {
         key(merge(settings, key { click = "SchemeList", hint = { { text = "方案" } } })),
         key(merge(settings, key { click = "ThemeList", hint = { { text = "主题" } } })),
         key(merge(settings, key { click = "ColorList", hint = { { text = "配色" } } })),
-        key(merge(settings, key { click = "WindowMenu", hint = { { text = "开关" } } })),
-        key(merge(settings, key { click = "Settings", hint = { { text = "设置" } } })),
+        key(merge(settings, key { click = "WindowMenu", popup = { "BambooSymbol", "BambooEmoji", "BambooHandwriting", "BambooOcr" }, hint = { { text = "开关" } } })),
+        key(merge(settings, key { click = "Settings", popup = { "BambooAiPanel", "BambooVoiceAi", "BambooKeyPanel" }, hint = { { text = "设置" } } })),
         key { spacer = true, width = 0.1 }
       }
     },

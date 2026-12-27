@@ -1,0 +1,53 @@
+name: Validate BambooIME migration
+
+on:
+  pull_request:
+    paths:
+      - 'themes/**'
+      - 'shared/**'
+      - 'wanxiang/**'
+      - 'yoemin/**'
+      - '.github/**'
+      - 'README.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lua5.4 jq unzip curl zip file
+      - name: Validate Lua themes and layouts
+        run: |
+          find themes/lib -name '*.lua' -print0 | xargs -0 -n1 luac5.4 -p
+          lua5.4 .github/scripts/test_bamboo_theme.lua
+      - name: Test font downloader
+        run: python3 -m unittest discover -s .github/scripts -p 'test_sync_fonts.py' -v
+      - name: Assemble full configuration (read only)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          VALIDATE_ONLY: 'true'
+          TRIGGER_EVENT: ${{ github.event_name }}
+          CACHE_HIT: 'false'
+        run: bash .github/scripts/assemble_assets.sh
+      - name: Verify and package
+        run: |
+          bash .github/scripts/package_assets.sh BambooIME-nightly.zip
+          sha256sum -c BambooIME-nightly.zip.sha256
+      - name: Upload installable test package
+        uses: actions/upload-artifact@v4
+        with:
+          name: BambooIME-preview
+          path: |
+            BambooIME-nightly.zip
+            BambooIME-nightly.zip.sha256
+          compression-level: 0
+          retention-days: 7

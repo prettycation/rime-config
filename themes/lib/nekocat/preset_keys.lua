@@ -12,55 +12,55 @@ end
 ---@type { [string]: PresetKey }
 local pk = {
   -- 功能键
-  Escape             = { label = "ic@keyboard-esc", send = "Escape" },
-  Home               = { label = "ic@arrow-collapse-left", send = "Home" },
-  End                = { label = "ic@arrow-collapse-right", send = "End" },
-  Page_Up            = { label = "ic@page-first", send = "Page_Up" },
-  Page_Down          = { label = "ic@page-last", send = "Page_Down" },
-  Delete             = { label = "ic@delete-forever", send = "Delete" },
-  BackSpace          = { label = "ic@backspace-outline", repeatable = true, send = "BackSpace" },
-  Tab                = { label = "ic@keyboard-tab", repeatable = true, send = "Tab" },
-  Enter              = { label = "ic@keyboard-return", send = "Return" },
-  Shift              = { label = "ic@apple-keyboard-shift", functional = true, send = "Shift_L", shift_lock = "long" },
-  CapsLock           = { label = "ic@apple-keyboard-caps", functional = true, send = "Shift_L", shift_lock = "click" },
-  Ctrl               = { label = "ic@apple-keyboard-command", send = "Control_L" },
-  Alt                = { label = "ic@apple-keyboard-option", send = "Alt_L" },
-  Space              = { label = "ic@keyboard-space", send = "space" },
-  Down               = { label = "ic@arrow-down-bold", repeatable = true, send = "Down" },
-  Left               = { label = "ic@arrow-left-bold", repeatable = true, send = "Left" },
-  Right              = { label = "ic@arrow-right-bold", repeatable = true, send = "Right" },
-  Up                 = { label = "ic@arrow-up-bold", repeatable = true, send = "Up" },
-  Clear              = { label = "ic@close-octagon-outline", send = "Escape" },                     -- 清空输入
-  SidebarClear       = { label = "ic@close-octagon-outline", command = "sidebar_clear" },           -- 侧边栏布局专用清空
-  DynamicClear       = { label = "ic@close-octagon-outline", command = "dynamic_clear" },           -- 动态布局专用清空
+  Escape             = { label = "ic@keyboard_esc", send = "Escape" },
+  Home               = { label = "ic@arrow_collapse_left", send = "Home" },
+  End                = { label = "ic@arrow_collapse_right", send = "End" },
+  Page_Up            = { label = "ic@page_first", send = "Page_Up" },
+  Page_Down          = { label = "ic@page_last", send = "Page_Down" },
+  Delete             = { label = "ic@delete_forever", send = "Delete" },
+  BackSpace          = { label = "ic@backspace_outline", repeatable = true, send = "BackSpace" },
+  Tab                = { label = "ic@keyboard_tab", repeatable = true, send = "Tab" },
+  Enter              = { label = "ic@keyboard_return", send = "Return" },
+  Shift              = { label = "ic@apple_keyboard_shift", functional = true, send = "Shift_L", shift_lock = "long" },
+  CapsLock           = { label = "ic@apple_keyboard_caps", functional = true, send = "Shift_L", shift_lock = "click" },
+  Ctrl               = { label = "ic@apple_keyboard_command", send = "Control_L" },
+  Alt                = { label = "ic@apple_keyboard_option", send = "Alt_L" },
+  Space              = { label = "ic@keyboard_space", send = "space" },
+  Down               = { label = "ic@arrow_down_bold", repeatable = true, send = "Down" },
+  Left               = { label = "ic@arrow_left_bold", repeatable = true, send = "Left" },
+  Right              = { label = "ic@arrow_right_bold", repeatable = true, send = "Right" },
+  Up                 = { label = "ic@arrow_up_bold", repeatable = true, send = "Up" },
+  Clear              = { label = "ic@close_octagon_outline", send = "Escape" },                     -- 清空输入
+  SidebarClear       = { label = "ic@close_octagon_outline", command = "sidebar_clear" },           -- 侧边栏布局专用清空
+  DynamicClear       = { label = "ic@close_octagon_outline", command = "dynamic_clear" },           -- 动态布局专用清空
   SlideCursor        = { slide_cursor = true },                                                     -- 软光标
-  AltLeft            = { label = "ic@arrow-left-bold-outline", repeatable = true, send = "Up" },    -- 上一个候选
-  AltRight           = { label = "ic@arrow-right-bold-outline", repeatable = true, send = "Down" }, -- 下一个候选
+  AltLeft            = { label = "ic@arrow_left_bold_outline", repeatable = true, send = "Up" },    -- 上一个候选
+  AltRight           = { label = "ic@arrow_right_bold_outline", repeatable = true, send = "Down" }, -- 下一个候选
 
   -- App 功能
   VoiceAssist        = { label = "ic@microphone", send = "VOICE_ASSIST" },                                                                         -- 语音识别
-  HideKeyboard       = { label = "ic@keyboard-close", send = "BACK" },                                                                             -- 收起键盘
-  ThemeReload        = { label = "ic@cookie-refresh-outline", command = "set_theme", option = "$reload" },                                         -- 刷新主题
-  Deploy             = { label = "ic@archive-refresh-outline", command = "apply", option = "DEPLOY" },                                             -- 重新部署方案
+  HideKeyboard       = { label = "ic@keyboard_close", send = "BACK" },                                                                             -- 收起键盘
+  ThemeReload        = { label = "ic@cookie_refresh_outline", command = "set_theme", option = "$reload" },                                         -- 刷新主题
+  Deploy             = { label = "ic@archive_refresh_outline", command = "apply", option = "DEPLOY" },                                             -- 重新部署方案
   Sync               = { label = "ic@sync", command = "apply", option = "SYNC_USER_DATA" },                                                        -- 同步用户数据
   Restart            = { label = "ic@restart", command = "apply", option = "RESTART_RIME" },                                                       -- 重启 Rime
-  Settings           = { label = "ic@cog-outline", send = "SETTINGS" },                                                                            -- 设置
-  SchemeList         = { label = "ic@list-box-outline", send = "MENU" },                                                                           -- 方案列表
-  ThemeList          = { label = "ic@palette-swatch-outline", send = "SETTINGS", option = "theme" },                                               -- 主题列表
-  ColorList          = { label = "ic@palette-outline", send = "PROG_RED" },                                                                        -- 配色列表
+  Settings           = { label = "ic@cog_outline", send = "SETTINGS" },                                                                            -- 设置
+  SchemeList         = { label = "ic@list_box_outline", send = "MENU" },                                                                           -- 方案列表
+  ThemeList          = { label = "ic@palette_swatch_outline", send = "SETTINGS", option = "theme" },                                               -- 主题列表
+  ColorList          = { label = "ic@palette_outline", send = "PROG_RED" },                                                                        -- 配色列表
   KeyboardList       = { label = "ic@keyboard", send = "PROG_GREEN" },                                                                             -- 布局列表
   IMESwitch          = { label = "ic@web", send = "LANGUAGE_SWITCH" },                                                                             -- 输入法切换
-  OpenLogcat         = { label = "ic@information-outline", command = "run", option = "com.carlson.lyraime/com.osfans.trime.ui.main.LogActivity" }, -- LogCat
-  ZiTools            = { label = "ic@ideogram-cjk", command = "run", option = "https://zi.tools/zi/%1$s" },                                        -- 字统网查字
-  FlypyIX            = { label = "ic@ideogram-cjk", command = "run", option = "https://flypy.cc/ix/?q=%1$s" },                                     -- 小鹤拆字查询
+  OpenLogcat         = { label = "ic@information_outline", command = "run", option = "com.bambooime/com.osfans.trime.ui.main.LogActivity" }, -- LogCat
+  ZiTools            = { label = "ic@ideogram_cjk", command = "run", option = "https://zi.tools/zi/%1$s" },                                        -- 字统网查字
+  FlypyIX            = { label = "ic@ideogram_cjk", command = "run", option = "https://flypy.cc/ix/?q=%1$s" },                                     -- 小鹤拆字查询
 
   -- 编辑键
-  SelectAll          = { label = "ic@select-all", send = "Control+a" },    -- 全选
-  Cut                = { label = "ic@content-cut", send = "Control+x" },   -- 剪切
-  Copy               = { label = "ic@content-copy", send = "Control+c" },  -- 复制
-  Paste              = { label = "ic@content-paste", send = "Control+v" }, -- 粘贴
-  Undo               = { label = "ic@rotate-left", send = "Control+z" },   -- 撤销
-  Redo               = { label = "ic@rotate-right", send = "Control+y" },  -- 重做
+  SelectAll          = { label = "ic@select_all", send = "Control+a" },    -- 全选
+  Cut                = { label = "ic@content_cut", send = "Control+x" },   -- 剪切
+  Copy               = { label = "ic@content_copy", send = "Control+c" },  -- 复制
+  Paste              = { label = "ic@content_paste", send = "Control+v" }, -- 粘贴
+  Undo               = { label = "ic@rotate_left", send = "Control+z" },   -- 撤销
+  Redo               = { label = "ic@rotate_right", send = "Control+y" },  -- 重做
 
   -- 状态切换
   FloatingSwitch     = { toggle = "_floating_keyboard", send = "SWITCH_CHARSET", states = { "停靠模式", "悬浮模式" } }, -- 悬浮键盘切换
@@ -71,10 +71,10 @@ local pk = {
 
   -- 键盘切换
   KeyboardDefault    = { label = "ic@keyboard", send = "Eisu_toggle", select = ".default" },             -- 默认键盘
-  KeyboardPrior      = { label = "ic@page-previous", send = "Eisu_toggle", select = ".prior" },          -- 上一个键盘
-  KeyboardNext       = { label = "ic@page-next", send = "Eisu_toggle", select = ".next" },               -- 下一个键盘
-  KeyboardCalculator = { label = "ic@calculator-variant", send = "Eisu_toggle", select = "calculator" }, -- 计算器键盘
-  KeyboardEditor     = { label = "ic@square-edit-outline", send = "Eisu_toggle", select = "editor" },    -- 编辑键盘
+  KeyboardPrior      = { label = "ic@page_previous", send = "Eisu_toggle", select = ".prior" },          -- 上一个键盘
+  KeyboardNext       = { label = "ic@page_next", send = "Eisu_toggle", select = ".next" },               -- 下一个键盘
+  KeyboardCalculator = { label = "ic@calculator_variant", send = "Eisu_toggle", select = "calculator" }, -- 计算器键盘
+  KeyboardEditor     = { label = "ic@square_edit_outline", send = "Eisu_toggle", select = "editor" },    -- 编辑键盘
   KeyboardNumber     = { label = "ic@numeric", send = "Eisu_toggle", select = "number" },                -- 数字键盘
   KeyboardSettings   = { label = "ic@cogs", send = "Eisu_toggle", select = "settings" },                 -- 设置键盘
   Keyboard45Eng      = { label = "\u{F840}", send = "Eisu_toggle", select = "english" },                 -- 英文布局
@@ -93,25 +93,25 @@ local pk = {
   Schema9keys        = { label = "\u{F849}", command = "set_schema", option = "wanxiang_t9" },           -- 万象 9 键
 
   -- 窗口切换
-  WindowMenu         = { label = "ic@tune-variant", command = "menu_keyboard" },              -- 方案开关页面
-  WindowClipboard    = { label = "ic@clipboard-list-outline", command = "clipboard_window" }, -- 剪贴板
+  WindowMenu         = { label = "ic@tune_variant", command = "menu_keyboard" },              -- 方案开关页面
+  WindowClipboard    = { label = "ic@clipboard_list_outline", command = "clipboard_window" }, -- 剪贴板
 
   -- 流体键盘
   LiquidHistory      = { label = "ic@symbol", command = "liquid_keyboard", option = "history" },    -- 符号历史记录
   LiquidEmoji        = { label = "ic@cat", command = "liquid_keyboard", option = "emoji_smileys" }, -- emoji 符号
 
   -- Rime 方案相关
-  CandDelete         = { label = "ic@delete-forever", send = "Control+Delete" }, -- 删除选中候选
-  CandLeft           = { label = "ic@pan-left", send = "Control+j" }, -- 万象提前选中候选位置
-  CandRight          = { label = "ic@pan-right", send = "Control+k" }, -- 万象推后选中候选位置
-  CandReset          = { label = "ic@lock-reset", send = "Control+l" }, -- 万象重置选中候选位置
+  CandDelete         = { label = "ic@delete_forever", send = "Control+Delete" }, -- 删除选中候选
+  CandLeft           = { label = "ic@pan_left", send = "Control+j" }, -- 万象提前选中候选位置
+  CandRight          = { label = "ic@pan_right", send = "Control+k" }, -- 万象推后选中候选位置
+  CandReset          = { label = "ic@lock_reset", send = "Control+l" }, -- 万象重置选中候选位置
   CandTop            = { label = "ic@pin", send = "Control+p" }, -- 万象置顶选中候选
   ReverseLookup      = { label = "ic@magnify", text = "`" }, -- 万象反查
-  AddDict            = { label = "ic@pen-plus", text = "``" }, -- 万象造词
+  AddDict            = { label = "ic@pen_plus", text = "``" }, -- 万象造词
   CandPin            = { label = "ic@pin", send = "Control+t" }, -- 魔然置顶/取消置顶选中候选
-  CandUp             = { label = "ic@pan-up", send = "Control+equal" }, -- 魔然上移选中的 pin 候选
-  CandDown           = { label = "ic@pan-down", send = "Control+plus" }, -- 魔然下移选中的 pin 候选
-  Calculator         = { label = "ic@calculator-variant", actions = { "KeyboardCalculator", "V" } }, -- 计算器
+  CandUp             = { label = "ic@pan_up", send = "Control+equal" }, -- 魔然上移选中的 pin 候选
+  CandDown           = { label = "ic@pan_down", send = "Control+plus" }, -- 魔然下移选中的 pin 候选
+  Calculator         = { label = "ic@calculator_variant", actions = { "KeyboardCalculator", "V" } }, -- 计算器
   CommitPreedit      = { label = "ic@marker", send = "Control+Return" }, -- 上屏 Preedit
   SelectCandOne      = { label = { { text = "〡", align = "left" } }, send = "1" }, -- 选择第一个候选
   SelectCandTwo      = { label = { { text = "〢", align = "left" } }, send = "2" }, -- 选择第二个候选
@@ -127,7 +127,7 @@ local pk = {
   SelectToneThree    = { label = { { text = "\u{F823}", align = "left" } }, send = "8" }, -- 音调三声
   SelectToneFour     = { label = { { text = "\u{F824}", align = "left" } }, send = "9" }, -- 音调四声
   SelectToneNull     = { label = { { text = "\u{F825}", align = "left" } }, send = "0" }, -- 音调无声
-  Semicolon          = { label = "ic@numeric-2-box-outline", send = ";" }, -- 分号用于次选
+  Semicolon          = { label = "ic@numeric_2_box_outline", send = ";" }, -- 分号用于次选
 
   -- 计算器函数
 
@@ -178,4 +178,4 @@ local pk = {
   Unit               = calc_func("unit")  -- 单位换算
 }
 
-return pk
+return merge(pk, safe_require("nekocat.bamboo_keys"))

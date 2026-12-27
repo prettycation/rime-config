@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
 
--- LyraIME 主题 NekoCatppuccin
+-- BambooIME 主题 NekoCatppuccin（源自 LyraIME）
 
 local theme = theme {
   -- ========================================================================

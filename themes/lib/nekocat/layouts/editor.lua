@@ -30,7 +30,7 @@ local keyboard = keyboard {
       keys = {
         key { label = { { text = "符号" } }, click = "LiquidHistory" },
         key(merge(S.func, { click = "Left" })),
-        key { label = { { text = "ic@select-compare" } }, click = "Shift" },
+        key { label = { { text = "ic@select_compare" } }, click = "Shift" },
         key(merge(S.func, { click = "Right" })),
         key { label = { { text = "退格" } }, click = "BackSpace" }
       }

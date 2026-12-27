@@ -17,7 +17,7 @@ local function make_button(action, style)
 end
 
 local tb = toolbar {
-  back_style = "ic@chevron-triple-left",
+  back_style = "ic@chevron_triple_left",
   primary_button = {
     action = "KeyboardSettings",
     background = {
@@ -31,13 +31,15 @@ local tb = toolbar {
     foreground = fg("ic@cogs")
   },
   buttons = {
-    make_button("HideKeyboard", "ic@keyboard-close"),
-    make_button("OneHandSwitch", "ic@keyboard-variant"),
-    make_button("WindowClipboard", "ic@clipboard-list-outline"),
-    make_button("FloatingSwitch", { "ic@dock-window", "ic@keyboard-outline" }),
-    make_button("Redo", "ic@rotate-right"),
-    make_button("KeyboardEditor", "ic@cursor-move"),
-    make_button("Undo", "ic@rotate-left")
+    make_button("HideKeyboard", "ic@keyboard_close"),
+    make_button("VoiceSwitch", { "ic@microphone", "ic@stop_circle" }),
+    make_button("BambooSymbol", "ic@symbol"),
+    make_button("OneHandSwitch", "ic@keyboard_variant"),
+    make_button("WindowClipboard", "ic@clipboard_list_outline"),
+    make_button("FloatingSwitch", { "ic@dock_window", "ic@keyboard_outline" }),
+    make_button("Redo", "ic@rotate_right"),
+    make_button("KeyboardEditor", "ic@cursor_move"),
+    make_button("Undo", "ic@rotate_left")
   }
 }
 

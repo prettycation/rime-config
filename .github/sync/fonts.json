@@ -3,20 +3,20 @@
   "sources": [
     {
       "id": "carlsonfont",
-      "repository": "Carlson24/rime-config",
+      "repository": "renwei0416-maker/BambooIME",
       "kind": "git",
-      "ref": "master",
+      "ref": "13395348feb0932e6c539b3e5be2b19522b4c682",
       "files": [
         {
           "name": "CarlsonFont.ttf",
-          "path": "themes/fonts/CarlsonFont.ttf"
+          "path": "app/src/main/assets/bamboo-themes/fonts/CarlsonFont.ttf"
         }
       ],
-      "license_label": "See upstream font metadata and source attribution",
+      "license_label": "See original font metadata and upstream attribution",
       "license_candidates": [],
       "license_marker": "",
       "attribution": "Carlson24 (鹤衔春雪)",
-      "note": "Carlson24 custom font from Carlson24/rime-config; preserve embedded font metadata and source attribution.",
+      "note": "Carlson24 custom font bundled with BambooIME v4.2.4; preserve embedded font metadata and source attribution. The release commit is pinned.",
       "require_license": false
     },
     {
