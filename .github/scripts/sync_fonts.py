@@ -283,11 +283,30 @@ def build_source(net: Network, source: dict, stage: Path) -> dict:
         resolved_ref = release["tag_name"]
     elif source["kind"] != "git":
         raise ValueError(f"Unsupported source kind: {source['kind']}")
-    commit = net.api(f"repos/{repo}/commits/{quote(resolved_ref, safe='')}")["sha"]
-    tree = net.api(f"repos/{repo}/git/trees/{commit}?recursive=1")
-    if tree.get("truncated"):
-        raise ValueError(f"{repo}: GitHub returned a truncated file tree")
-    entries = tree["tree"]
+    if "pinned_blobs" in source:
+        # A reviewed immutable Git commit + explicit blob checksums need no
+        # repository-wide tree lookup. Every downloaded byte is still verified.
+        if source["kind"] != "git" or not re.fullmatch(r"[0-9a-f]{40}", requested):
+            raise ValueError("Pinned blobs require an immutable Git commit")
+        commit = requested
+        entries = []
+        paths = set()
+        for item in source["pinned_blobs"]:
+            path = str(safe_relative(item["path"]))
+            if path in paths or not re.fullmatch(r"[0-9a-f]{40}", item["sha"]):
+                raise ValueError(f"Invalid pinned blob: {path}")
+            if not isinstance(item["size"], int) or not 0 < item["size"] <= MAX_DOWNLOAD:
+                raise ValueError(f"Invalid pinned blob size: {path}")
+            paths.add(path)
+            entries.append({**item, "type": "blob"})
+        if not entries:
+            raise ValueError("Empty pinned blob list")
+    else:
+        commit = net.api(f"repos/{repo}/commits/{quote(resolved_ref, safe='')}")["sha"]
+        tree = net.api(f"repos/{repo}/git/trees/{commit}?recursive=1")
+        if tree.get("truncated"):
+            raise ValueError(f"{repo}: GitHub returned a truncated file tree")
+        entries = tree["tree"]
     if asset:
         digest = asset.get("digest") or ""
         if digest and not re.fullmatch(r"sha256:[0-9a-f]{64}", digest):
@@ -319,6 +338,8 @@ def build_source(net: Network, source: dict, stage: Path) -> dict:
             data, url = raw_file(net, repo, commit, entry)
             item.update(url=url, path=entry["path"], git_blob=entry["sha"])
             font_parents.update(PurePosixPath(entry["path"]).parents)
+        if spec.get("sha256") and sha256(data) != spec["sha256"]:
+            raise ValueError(f"Pinned font SHA-256 mismatch: {name}")
         item.update(sha256=sha256(data), bytes=len(data), metadata=font_metadata(data))
         (stage / name).write_bytes(data)
         record["files"].append(item)
