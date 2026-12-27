@@ -178,4 +178,8 @@ local pk = {
   Unit               = calc_func("unit")  -- 单位换算
 }
 
-return merge(pk, safe_require("nekocat.bamboo_keys"))
+for name, definition in pairs(safe_require("nekocat.bamboo_keys")) do
+  pk[name] = definition
+end
+
+return pk
