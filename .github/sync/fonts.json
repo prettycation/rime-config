@@ -17,7 +17,13 @@
       "license_marker": "",
       "attribution": "Carlson24 (鹤衔春雪)",
       "note": "Carlson24 custom font from Carlson24/rime-config; preserve embedded font metadata and source attribution.",
-      "require_license": false
+      "require_license": false,
+      "fallback_bundle": {
+        "repository": "prettycation/rime-config",
+        "tag": "nightly",
+        "asset": "LyraIME-nightly.zip",
+        "commit_prefix": "d9e5f06e95aa"
+      }
     },
     {
       "id": "lxgw-zhenkai",

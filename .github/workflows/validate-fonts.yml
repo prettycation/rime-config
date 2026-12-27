@@ -1,0 +1,27 @@
+name: Validate Fonts
+
+on:
+  pull_request:
+    paths:
+      - '.github/sync/fonts.json'
+      - '.github/scripts/sync_fonts.py'
+      - '.github/scripts/test_sync_fonts.py'
+      - '.github/workflows/validate-fonts.yml'
+      - 'themes/lib/nekocat/generalstyle.lua'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test font downloader
+        run: python3 -m unittest discover -s .github/scripts -p 'test_sync_fonts.py' -v
+      - name: Download and verify fonts
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 .github/scripts/sync_fonts.py --versions-file "$RUNNER_TEMP/versions.json"
+          python3 .github/scripts/sync_fonts.py --verify-only

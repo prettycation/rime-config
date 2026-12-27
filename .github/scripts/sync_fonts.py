@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -272,6 +273,92 @@ def select_release_asset(net: Network, repo: str, requested: str, pattern: str) 
                      f"(checked latest and up to 1000 release entries)")
 
 
+def recover_bundle_font(net: Network, source: dict, stage: Path) -> dict:
+    """Recover the last known upstream font, not a similarly named replacement."""
+    fallback = source["fallback_bundle"]
+    cache = net.cache / ("fallback-" + sha256(json.dumps(fallback, sort_keys=True).encode()) + ".zip")
+    net.used.add(cache)
+    prefix = "themes/fonts/"
+
+    def read_record(archive: zipfile.ZipFile) -> tuple[dict, dict[str, bytes]]:
+        def read(relative: str) -> bytes:
+            safe_relative(relative)
+            name = prefix + relative
+            matches = [e for e in archive.infolist()
+                       if not e.is_dir() and e.filename.removeprefix("./") == name]
+            if len(matches) != 1 or matches[0].file_size > MAX_DOWNLOAD:
+                raise ValueError(f"Missing, duplicate or oversized fallback member: {name}")
+            return archive.read(matches[0])
+
+        manifest = json.loads(read("FONT_SOURCES.json"))
+        matches = [r for r in manifest["sources"] if r["id"] == source["id"]]
+        if len(matches) != 1:
+            raise ValueError("Fallback bundle must contain exactly one matching source")
+        record = matches[0]
+        if (record["repository"] != source["repository"] or
+                not re.fullmatch(r"[0-9a-f]{40}", record["commit"]) or
+                not record["commit"].startswith(fallback["commit_prefix"]) or
+                record["requested_ref"] != source["ref"]):
+            raise ValueError("Fallback source provenance does not match the last known upstream revision")
+        names = [f["name"] for f in record["files"]]
+        if sorted(names) != sorted(f["name"] for f in source["files"]):
+            raise ValueError("Fallback font list does not match configuration")
+        files = {}
+        for item in record["files"]:
+            name = item["name"]
+            if safe_relative(name).name != name:
+                raise ValueError("Invalid fallback font name")
+            data = read(name)
+            if sha256(data) != item["sha256"] or font_metadata(data) != item["metadata"]:
+                raise ValueError(f"Fallback font verification failed: {name}")
+            files[name] = data
+        for item in record["notices"]:
+            name = item["file"]
+            if not name.startswith("upstream-licenses/" + source["id"] + "/"):
+                raise ValueError("Invalid fallback notice path")
+            data = read(name)
+            if sha256(data) != item["sha256"]:
+                raise ValueError(f"Fallback notice verification failed: {name}")
+            files[name] = data
+        return record, files
+
+    record = None
+    if cache.is_file():
+        try:
+            with zipfile.ZipFile(cache) as archive:
+                record, files = read_record(archive)
+        except (ValueError, KeyError, OSError, zipfile.BadZipFile):
+            cache.unlink()
+    if record is None:
+        release = net.api(f"repos/{fallback['repository']}/releases/tags/{quote(fallback['tag'], safe='')}")
+        assets = [a for a in release["assets"] if a["name"] == fallback["asset"]]
+        if len(assets) != 1:
+            raise ValueError("Expected exactly one previous Nightly archive")
+        asset = assets[0]
+        digest = asset.get("digest") or ""
+        if not re.fullmatch(r"sha256:[0-9a-f]{64}", digest):
+            raise ValueError("Previous Nightly archive must have a published SHA-256 digest")
+        payload = net.request(asset["browser_download_url"])
+        if len(payload) != asset["size"] or sha256(payload) != digest.removeprefix("sha256:"):
+            raise ValueError("Previous Nightly archive checksum or size mismatch")
+        with zipfile.ZipFile(io.BytesIO(payload)) as archive:
+            record, files = read_record(archive)
+        # Keep only the verified original source record and its small font/notice
+        # files, rather than downloading the whole Nightly ZIP every day.
+        temp = cache.with_suffix(".part")
+        with zipfile.ZipFile(temp, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+            archive.writestr(prefix + "FONT_SOURCES.json", json.dumps({"sources": [record]}))
+            for name, data in files.items():
+                archive.writestr(prefix + name, data)
+        temp.replace(cache)
+    for name, data in files.items():
+        dest = stage / name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(data)
+    print(f"::warning::{source['id']}: upstream font is absent; using verified previous Nightly source {record['commit']}")
+    return record
+
+
 def build_source(net: Network, source: dict, stage: Path) -> dict:
     repo, requested = source["repository"], source["ref"]
     if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo):
@@ -288,6 +375,13 @@ def build_source(net: Network, source: dict, stage: Path) -> dict:
     if tree.get("truncated"):
         raise ValueError(f"{repo}: GitHub returned a truncated file tree")
     entries = tree["tree"]
+    if source.get("fallback_bundle") and source["kind"] == "git":
+        # Only recover a missing file; ambiguity, HTTP errors and checksum
+        # failures must still fail loudly.
+        if any(not any(e.get("type") == "blob" and
+                       e["path"] == spec["path"] for e in entries)
+               for spec in source["files"]):
+            return recover_bundle_font(net, source, stage)
     if asset:
         digest = asset.get("digest") or ""
         if digest and not re.fullmatch(r"sha256:[0-9a-f]{64}", digest):

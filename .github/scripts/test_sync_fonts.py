@@ -248,6 +248,61 @@ class IntegrationTests(unittest.TestCase):
         self.assertTrue(Path("themes/fonts/upstream-licenses/plangothic/release-archive/bundle/NOTICE.txt").exists())
         self.assertEqual(len(list(Path("themes/fonts").glob("*.ttf"))) + len(list(Path("themes/fonts").glob("*.otf"))), 6)
 
+    def prepare_missing_carlsonfont(self, *, bad_revision=False, bad_font=False, bad_digest=False):
+        self.run_main()
+        source = self.config["sources"][0]
+        fallback = source["fallback_bundle"]
+        manifest = json.loads(Path("themes/fonts/FONT_SOURCES.json").read_text())
+        record = manifest["sources"][0]
+        record["commit"] = ("b" * 40 if bad_revision else fallback["commit_prefix"].ljust(40, "a"))
+        files = {"themes/fonts/FONT_SOURCES.json": json.dumps({"sources": [record]}).encode()}
+        for name in [i["name"] for i in record["files"]] + [i["file"] for i in record["notices"]]:
+            files["themes/fonts/" + name] = Path("themes/fonts", name).read_bytes()
+        if bad_font:
+            files["themes/fonts/CarlsonFont.ttf"] = b"corrupted"
+        payload = make_archive(files)
+        url = "https://example.test/previous-nightly.zip"
+        self.responses[url] = payload
+        endpoint = f"https://api.github.com/repos/{fallback['repository']}/releases/tags/{fallback['tag']}"
+        asset = {"name": fallback["asset"], "size": len(payload), "browser_download_url": url,
+                 "digest": "sha256:" + ("0" * 64 if bad_digest else sf.sha256(payload))}
+        self.responses[endpoint] = json.dumps({"assets": [asset]}).encode()
+        tree_url = f"https://api.github.com/repos/{source['repository']}/git/trees/{self.commit}?recursive=1"
+        tree = json.loads(self.responses[tree_url])
+        tree["tree"] = [e for e in tree["tree"] if e["path"] != source["files"][0]["path"]]
+        self.responses[tree_url] = json.dumps(tree).encode()
+        return url, record
+
+    def test_missing_upstream_font_recovers_previous_nightly_and_reuses_cache(self):
+        url, record = self.prepare_missing_carlsonfont()
+        self.run_main()
+        manifest = json.loads(Path("themes/fonts/FONT_SOURCES.json").read_text())
+        self.assertEqual(manifest["sources"][0], record)
+        self.assertTrue(Path("themes/fonts/upstream-licenses/carlsonfont/themes/fonts/NOTICE.txt").exists())
+        self.assertEqual(self.urls.count(url), 1)
+        self.run_main()
+        self.assertFalse(json.loads(Path("result.json").read_text())["changed"])
+        self.assertEqual(self.urls.count(url), 1)
+        cache = next(Path("downloads/fonts").glob("fallback-*.zip"))
+        cache.write_bytes(b"bad cache")
+        self.run_main()
+        self.assertEqual(self.urls.count(url), 2)
+
+    def test_missing_upstream_font_rejects_bad_fallback(self):
+        for bad, message in [("bad_revision", "provenance"), ("bad_font", "verification"),
+                             ("bad_digest", "checksum")]:
+            with self.subTest(bad=bad):
+                # Restore a healthy tree before constructing each fixture.
+                source = self.config["sources"][0]
+                tree_url = f"https://api.github.com/repos/{source['repository']}/git/trees/{self.commit}?recursive=1"
+                original = self.responses[tree_url]
+                self.prepare_missing_carlsonfont(**{bad: True})
+                versions = Path(".github/sync/sha/versions.json").read_bytes()
+                with self.assertRaisesRegex(ValueError, message):
+                    self.run_main()
+                self.assertEqual(Path(".github/sync/sha/versions.json").read_bytes(), versions)
+                self.responses[tree_url] = original
+
     def test_zip_contains_fonts_and_notices_and_detects_missing_font(self):
         self.run_main()
         with zipfile.ZipFile("ok.zip", "w") as archive:
