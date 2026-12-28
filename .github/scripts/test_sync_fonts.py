@@ -171,7 +171,7 @@ class IntegrationTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.previous = Path.cwd()
         os.chdir(self.temp.name)
-        self.config = json.loads(CONFIG_PATH.read_text())
+        self.config = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
         Path(".github/sync").mkdir(parents=True)
         sf.write_json(Path(".github/sync/fonts.json"), self.config)
         self.theme = Path("themes/lib/nekocat/generalstyle.lua")
@@ -195,10 +195,13 @@ class IntegrationTests(unittest.TestCase):
             if source["kind"] == "git":
                 for spec in source["files"]:
                     path = spec.get("path", "app/assets/fonts/" + spec["name"])
-                    blob(path, sample_font(spec["name"]))
+                    font_data = sample_font(spec["name"])
+                    blob(path, font_data)
+                    if "sha256" in spec:
+                        spec["sha256"] = sf.sha256(font_data)
                     # A separate adjacent notice must also survive packaging.
                     if source["id"] == "carlsonfont":
-                        blob(str(Path(path).parent / "NOTICE.txt"), b"Synthetic adjacent notice")
+                        blob((Path(path).parent / "NOTICE.txt").as_posix(), b"Synthetic adjacent notice")
             else:
                 ref = "v-test"
                 if source["archive"]:
@@ -214,8 +217,12 @@ class IntegrationTests(unittest.TestCase):
                          "updated_at": "2026-01-01T00:00:00Z", "digest": "sha256:" + sf.sha256(payload),
                          "browser_download_url": url}
                 self.responses[f"https://api.github.com/repos/{repo}/releases/latest"] = json.dumps({"tag_name": ref, "assets": [asset]}).encode()
+            if "pinned_blobs" in source:
+                source["ref"] = ref = self.commit
+                source["pinned_blobs"] = tree
             self.responses[f"https://api.github.com/repos/{repo}/commits/{ref}"] = json.dumps({"sha": self.commit}).encode()
             self.responses[f"https://api.github.com/repos/{repo}/git/trees/{self.commit}?recursive=1"] = json.dumps({"tree": tree, "truncated": False}).encode()
+        sf.write_json(Path(".github/sync/fonts.json"), self.config)
         def fake_request(_net, url, *, api=False):
             self.urls.append(url)
             if url not in self.responses:
@@ -244,64 +251,22 @@ class IntegrationTests(unittest.TestCase):
         self.run_main()
         self.assertFalse(json.loads(Path("result.json").read_text())["changed"])
         self.assertEqual(len([u for u in self.urls if not u.startswith("https://api.")]), download_count)
-        self.assertTrue(Path("themes/fonts/upstream-licenses/carlsonfont/themes/fonts/NOTICE.txt").exists())
+        self.assertTrue(Path("themes/fonts/upstream-licenses/carlsonfont/app/src/main/assets/bamboo-themes/fonts/NOTICE.txt").exists())
         self.assertTrue(Path("themes/fonts/upstream-licenses/plangothic/release-archive/bundle/NOTICE.txt").exists())
         self.assertEqual(len(list(Path("themes/fonts").glob("*.ttf"))) + len(list(Path("themes/fonts").glob("*.otf"))), 6)
 
-    def prepare_missing_carlsonfont(self, *, bad_revision=False, bad_font=False, bad_digest=False):
+    def test_pinned_carlsonfont_skips_api(self):
         self.run_main()
-        source = self.config["sources"][0]
-        fallback = source["fallback_bundle"]
-        manifest = json.loads(Path("themes/fonts/FONT_SOURCES.json").read_text())
-        record = manifest["sources"][0]
-        record["commit"] = ("b" * 40 if bad_revision else fallback["commit_prefix"].ljust(40, "a"))
-        files = {"themes/fonts/FONT_SOURCES.json": json.dumps({"sources": [record]}).encode()}
-        for name in [i["name"] for i in record["files"]] + [i["file"] for i in record["notices"]]:
-            files["themes/fonts/" + name] = Path("themes/fonts", name).read_bytes()
-        if bad_font:
-            files["themes/fonts/CarlsonFont.ttf"] = b"corrupted"
-        payload = make_archive(files)
-        url = "https://example.test/previous-nightly.zip"
-        self.responses[url] = payload
-        endpoint = f"https://api.github.com/repos/{fallback['repository']}/releases/tags/{fallback['tag']}"
-        asset = {"name": fallback["asset"], "size": len(payload), "browser_download_url": url,
-                 "digest": "sha256:" + ("0" * 64 if bad_digest else sf.sha256(payload))}
-        self.responses[endpoint] = json.dumps({"assets": [asset]}).encode()
-        tree_url = f"https://api.github.com/repos/{source['repository']}/git/trees/{self.commit}?recursive=1"
-        tree = json.loads(self.responses[tree_url])
-        tree["tree"] = [e for e in tree["tree"] if e["path"] != source["files"][0]["path"]]
-        self.responses[tree_url] = json.dumps(tree).encode()
-        return url, record
+        repo = self.config["sources"][0]["repository"]
+        self.assertFalse(any(u.startswith(f"https://api.github.com/repos/{repo}/") for u in self.urls))
+        self.assertTrue(any(u.endswith("CarlsonFont.ttf") for u in self.urls))
 
-    def test_missing_upstream_font_recovers_previous_nightly_and_reuses_cache(self):
-        url, record = self.prepare_missing_carlsonfont()
-        self.run_main()
-        manifest = json.loads(Path("themes/fonts/FONT_SOURCES.json").read_text())
-        self.assertEqual(manifest["sources"][0], record)
-        self.assertTrue(Path("themes/fonts/upstream-licenses/carlsonfont/themes/fonts/NOTICE.txt").exists())
-        self.assertEqual(self.urls.count(url), 1)
-        self.run_main()
-        self.assertFalse(json.loads(Path("result.json").read_text())["changed"])
-        self.assertEqual(self.urls.count(url), 1)
-        cache = next(Path("downloads/fonts").glob("fallback-*.zip"))
-        cache.write_bytes(b"bad cache")
-        self.run_main()
-        self.assertEqual(self.urls.count(url), 2)
-
-    def test_missing_upstream_font_rejects_bad_fallback(self):
-        for bad, message in [("bad_revision", "provenance"), ("bad_font", "verification"),
-                             ("bad_digest", "checksum")]:
-            with self.subTest(bad=bad):
-                # Restore a healthy tree before constructing each fixture.
-                source = self.config["sources"][0]
-                tree_url = f"https://api.github.com/repos/{source['repository']}/git/trees/{self.commit}?recursive=1"
-                original = self.responses[tree_url]
-                self.prepare_missing_carlsonfont(**{bad: True})
-                versions = Path(".github/sync/sha/versions.json").read_bytes()
-                with self.assertRaisesRegex(ValueError, message):
-                    self.run_main()
-                self.assertEqual(Path(".github/sync/sha/versions.json").read_bytes(), versions)
-                self.responses[tree_url] = original
+    def test_pinned_carlsonfont_wrong_sha256_is_rejected(self):
+        self.config["sources"][0]["files"][0]["sha256"] = "0" * 64
+        sf.write_json(Path(".github/sync/fonts.json"), self.config)
+        with self.assertRaisesRegex(ValueError, "Pinned font SHA-256 mismatch"):
+            self.run_main()
+        self.assertFalse(Path("themes/fonts").exists())
 
     def test_zip_contains_fonts_and_notices_and_detects_missing_font(self):
         self.run_main()
@@ -342,7 +307,7 @@ class IntegrationTests(unittest.TestCase):
         self.assertFalse(Path("themes/fonts").exists())
 
     def test_truncated_github_tree_fails(self):
-        url = next(u for u in self.responses if "/git/trees/" in u)
+        url = next(u for u in self.responses if "/git/trees/" in u and "/BambooIME/" not in u)
         data = json.loads(self.responses[url])
         data["truncated"] = True
         self.responses[url] = json.dumps(data).encode()
