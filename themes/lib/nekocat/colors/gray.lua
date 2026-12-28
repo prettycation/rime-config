@@ -99,7 +99,7 @@ return {
   }),
   dark = make(safe_require("nekocat.colors.mocha"), {
     name = "灰黑", bar = "#3A3A3A", keyboard = "#292929",
-    key = "#545454", pressed = "#646464", border = "#555555", shadow = "#80C0C0C0",
+    key = "#545454", pressed = "#646464", border = "#555555", shadow = "#B4C0C0C0",
     func = "#3A3A3A", func_pressed = "#505050", func_text = "#DDDDDD",
     text = "#DDDDDD", accent = "#FF6666", comment = "#FF6666",
     enter = "#3A3A3A", enter_pressed = "#505050", enter_text = "#DDDDDD"
