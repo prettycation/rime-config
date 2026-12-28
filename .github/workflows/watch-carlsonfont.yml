@@ -1,0 +1,68 @@
+name: Watch CarlsonFont upstream
+
+on:
+  schedule:
+    - cron: '23 2 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/sync/fonts.json'
+      - '.github/workflows/watch-carlsonfont.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check ${{ matrix.repository }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - repository: renwei0416-maker/BambooIME
+            font_required: 'true'
+          - repository: Carlson24/rime-config
+            font_required: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compare upstream font with the pinned blob
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPSTREAM_REPO: ${{ matrix.repository }}
+          FONT_REQUIRED: ${{ matrix.font_required }}
+        run: |
+          set -euo pipefail
+          pinned_blob=$(jq -er '
+            .sources[] | select(.id == "carlsonfont") | .pinned_blobs[]
+            | select((.path | split("/") | last) == "CarlsonFont.ttf") | .sha
+            | select(test("^[0-9a-f]{40}$"))
+          ' .github/sync/fonts.json)
+          upstream_commit=$(gh api "repos/$UPSTREAM_REPO/commits?per_page=1" --jq '.[0].sha')
+          tree=$(gh api "repos/$UPSTREAM_REPO/git/trees/$upstream_commit?recursive=1")
+          jq -e '.truncated == false and (.tree | type == "array")' <<< "$tree" >/dev/null
+          fonts=$(jq -c '
+            [.tree[] | select(.type == "blob" and (.path | split("/") | last) == "CarlsonFont.ttf")]
+          ' <<< "$tree")
+
+          printf '### [%s](https://github.com/%s/tree/%s)\n\n' "$UPSTREAM_REPO" "$UPSTREAM_REPO" "$upstream_commit" >> "$GITHUB_STEP_SUMMARY"
+          printf 'Build pin: `%s`\n\n' "$pinned_blob" >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$fonts" == '[]' ]]; then
+            echo 'CarlsonFont.ttf is absent from the default branch.' >> "$GITHUB_STEP_SUMMARY"
+            if [[ "$FONT_REQUIRED" == 'true' ]]; then
+              echo '::error::The pinned source no longer includes CarlsonFont.ttf on its default branch.'
+              exit 1
+            fi
+            exit 0
+          fi
+
+          jq -r --arg repo "$UPSTREAM_REPO" --arg commit "$upstream_commit" --arg pinned "$pinned_blob" '
+            .[] | "- [" + .path + "](https://github.com/" + $repo + "/blob/" + $commit + "/" + (.path | split("/") | map(@uri) | join("/")) + "): `" + .sha + "` — " +
+              (if .sha == $pinned then "matches the build pin" else "differs from the build pin" end)
+          ' <<< "$fonts" >> "$GITHUB_STEP_SUMMARY"
+          if jq -e --arg pinned "$pinned_blob" 'any(.[]; .sha != $pinned)' <<< "$fonts" >/dev/null; then
+            echo '::error::Upstream CarlsonFont.ttf differs from the pinned font. Review the run summary before updating the build pin.'
+            exit 1
+          fi
