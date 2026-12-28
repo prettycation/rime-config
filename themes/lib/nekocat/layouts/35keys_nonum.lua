@@ -35,23 +35,23 @@ local keyboard = keyboard {
     },
     row {
       keys = {
-        key(merge(S.z, key { click = "z", label_symbol = { { text = { " ", "ic@page-first", "!" }, align = "justify" } }, swipe_up = "!", popup = { "Z", "Page_Up" } })),
+        key(merge(S.z, key { click = "z", label_symbol = { { text = { " ", "ic@page_first", "!" }, align = "justify" } }, swipe_up = "!", popup = { "Z", "Page_Up" } })),
         key(merge(S.d, key { click = "d", label_symbol = { { text = { " ", "*" }, align = "justify" } }, swipe_up = "*", popup = { "D", "×" } })),
         key(merge(S.f, key { click = "f", label_symbol = { { text = { " ", "=" }, align = "justify" } }, swipe_up = "=", popup = { "F", "÷" } })),
         key(merge(S.g, key { click = "g", label_symbol = { { text = { " ", "ic@apps", "%" }, align = "justify" } }, swipe_up = "%", swipe_down = "KeyboardEditor", popup = { "G", "WindowMenu" } })),
         key(merge(S.h, key { click = "h", label_symbol = { { text = { " ", "<" }, align = "justify" } }, swipe_up = "<", popup = { "H" } })),
         key(merge(S.j, key { click = "j", label_symbol = { { text = { " ", ">" }, align = "justify" } }, swipe_up = ">", popup = { "J" } })),
-        key(merge(S.m, key { click = "m", label_symbol = { { text = { " ", "ic@page-last", "?" }, align = "justify" } }, swipe_up = "?", popup = { "M", "¿", "Page_Down" } }))
+        key(merge(S.m, key { click = "m", label_symbol = { { text = { " ", "ic@page_last", "?" }, align = "justify" } }, swipe_up = "?", popup = { "M", "¿", "Page_Down" } }))
       }
     },
     row {
       keys = {
-        key(merge(S.shift, key { click = "Shift", double_click = "CapsLock", label_symbol = { { text = "ic@keyboard-caps" } }, key_text_size = func_key_text_size })),
-        key(merge(S.x, key { click = "x", label_symbol = { { text = { " ", "ic@select-all", "@" }, align = "justify" } }, swipe_up = "@", popup = { "SelectAll", "X" } })),
-        key(merge(S.c, key { click = "c", label_symbol = { { text = { " ", "ic@content-cut", "|" }, align = "justify" } }, swipe_up = "|", popup = { "Cut", "C" } })),
-        key(merge(S.v, key { click = "v", label_symbol = { { text = { " ", "ic@content-copy", "$" }, align = "justify" } }, swipe_up = "$", swipe_down = "WindowClipboard", popup = { "Copy", "V" } })),
-        key(merge(S.b, key { click = "b", label_symbol = { { text = { " ", "ic@content-paste", "{" }, align = "justify" } }, swipe_up = "{", popup = { "Paste", "B" } })),
-        key(merge(S.n, key { click = "n", label_symbol = { { text = { " ", "ic@ideogram-cjk", "}" }, align = "justify" } }, swipe_up = "}", popup = { "ZiTools", "N" } })),
+        key(merge(S.shift, key { click = "Shift", double_click = "CapsLock", label_symbol = { { text = "ic@keyboard_caps" } }, key_text_size = func_key_text_size })),
+        key(merge(S.x, key { click = "x", label_symbol = { { text = { " ", "ic@select_all", "@" }, align = "justify" } }, swipe_up = "@", popup = { "SelectAll", "X" } })),
+        key(merge(S.c, key { click = "c", label_symbol = { { text = { " ", "ic@content_cut", "|" }, align = "justify" } }, swipe_up = "|", popup = { "Cut", "C" } })),
+        key(merge(S.v, key { click = "v", label_symbol = { { text = { " ", "ic@content_copy", "$" }, align = "justify" } }, swipe_up = "$", swipe_down = "WindowClipboard", popup = { "Copy", "V" } })),
+        key(merge(S.b, key { click = "b", label_symbol = { { text = { " ", "ic@content_paste", "{" }, align = "justify" } }, swipe_up = "{", popup = { "Paste", "B" } })),
+        key(merge(S.n, key { click = "n", label_symbol = { { text = { " ", "ic@ideogram_cjk", "}" }, align = "justify" } }, swipe_up = "}", popup = { "ZiTools", "N" } })),
         key(merge(S.backspace, key { click = "BackSpace", key_text_size = func_key_text_size }))
       }
     },

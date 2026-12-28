@@ -8,10 +8,10 @@ local ct = {
   background = "back_color",      -- [string] 侧边栏背景色
   separator_color = "back_color", -- [string] 侧边栏分割线颜色
   buttons = {
-    { action = "Up",            foreground = { style = "ic@arrow-up-bold", font_size = 14 } },
-    { action = "Down",          foreground = { style = "ic@arrow-down-bold", font_size = 14 } },
-    { action = "BackSpace",     foreground = { style = "ic@backspace-outline", font_size = 14 } },
-    { action = "CommitPreedit", foreground = { style = "ic@keyboard-return", font_size = 14 } }
+    { action = "Up",            foreground = { style = "ic@arrow_up_bold", font_size = 14 } },
+    { action = "Down",          foreground = { style = "ic@arrow_down_bold", font_size = 14 } },
+    { action = "BackSpace",     foreground = { style = "ic@backspace_outline", font_size = 14 } },
+    { action = "CommitPreedit", foreground = { style = "ic@keyboard_return", font_size = 14 } }
   },
 
   -- 候选词长按菜单

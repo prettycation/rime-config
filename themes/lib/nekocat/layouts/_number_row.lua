@@ -19,7 +19,7 @@ local function num_key(digit, symbol, down)
     label_symbol = { { text = symbol, align = "right" } },
     long_click = symbol,
     swipe_up = symbol,
-    hint = { { text = "ic@numeric-" .. digit .. "-circle-outline", align = "right" } },
+    hint = { { text = "ic@numeric_" .. digit .. "_circle_outline", align = "right" } },
     swipe_down = down,
     key_symbol_offset_x = symoffset,
     key_hint_offset_y = hintoffset

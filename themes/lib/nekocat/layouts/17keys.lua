@@ -45,10 +45,10 @@ local keyboard = keyboard {
     },
     row {
       keys = {
-        key(merge(S.num, key { click = "KeyboardT9Number", label_symbol = { { text = "ic@calculator-variant" } }, popup = { "Calculator", "ThemeReload", "Deploy" }, has_menu = "Tab", key_text_size = func_key_text_size, width = 0.15 })),
-        key(merge(S.slash, key { click = "/", label_symbol = { { text = "[" } }, swipe_up = "[", hint = { { text = "ic@list-box-outline" } }, swipe_down = "SchemeList", key_text_size = func_key_text_size, width = 0.13 })),
+        key(merge(S.num, key { click = "KeyboardT9Number", label_symbol = { { text = "ic@calculator_variant" } }, popup = { "Calculator", "ThemeReload", "Deploy" }, has_menu = "Tab", key_text_size = func_key_text_size, width = 0.15 })),
+        key(merge(S.slash, key { click = "/", label_symbol = { { text = "[" } }, swipe_up = "[", hint = { { text = "ic@list_box_outline" } }, swipe_down = "SchemeList", key_text_size = func_key_text_size, width = 0.13 })),
         key(merge(S.space, { label = { { text = "schema_name" } }, click = "Space", long_click = "VoiceAssist", hint = { { text = "◕ ‿ ◕" } }, swipe_down = "LiquidEmoji", key_text_size = 15, key_text_offset_y = 1 })),
-        key(merge(S.switch, key { click = "Keyboard45Eng", label_symbol = { { text = "]" } }, swipe_up = "]", long_click = "KeyboardList", hint = { { text = "ic@web" } }, swipe_down = "IMESwitch", key_text_size = func_key_text_size, width = 0.13 })),
+        key(merge(S.switch, key { click = "Keyboard45Eng", label_symbol = { { text = "]" } }, swipe_up = "]", long_click = "BambooKeyPanel", hint = { { text = "ic@web" } }, swipe_down = "IMESwitch", key_text_size = func_key_text_size, width = 0.13 })),
         key(merge(S.enter, key { label = { { text = "enter_labels" } }, click = "Enter", long_click = "ColorList", key_text_size = func_key_text_size, width = 0.15 }))
       }
     }

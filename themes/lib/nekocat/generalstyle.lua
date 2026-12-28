@@ -4,13 +4,13 @@
 -- ========================================================================
 local gs = style {
   -- 键盘
-  horizontal_gap = 2,                         -- [int] 键水平间距 (px)
-  vertical_gap = 1,                           -- [int] 键盘行距 (px)
-  round_corner = 10,                          -- [float] 按键圆角半径
+  horizontal_gap = 5,                         -- [int] 键水平间距 (px)
+  vertical_gap = 6,                           -- [int] 键盘行距 (px)
+  round_corner = 6,                           -- [float] 按键圆角半径
   content_padding = 4,                        -- [int] 裁切边距
-  key_border = 1,                             -- [int] 按键边框宽度
-  key_shadow_radius = 0,                      -- [float] 按键阴影半径
-  key_shadow_direction = { "right", "down" }, -- [string] 按键阴影位置
+  key_border = 0,                             -- [int] 按键边框宽度
+  key_shadow_radius = 1,                      -- [float] 按键阴影半径
+  key_shadow_direction = { "down" },          -- [string] 按键阴影位置
 
   -- 键盘边距（竖屏）
   keyboard_padding = 2,         -- [int] 左右与屏幕的距离离
@@ -30,7 +30,6 @@ local gs = style {
   candidate_border_round = 0,          -- [float] 候选边框圆角
   candidate_corner_radius = 10,        -- [float] 候选项圆角半径
   candidate_label = true,              -- [bool] 候选序号
-  candidate_label_size = 15,           -- [int] 候选序号字号
 
   -- 编码注释
   comment_height = 3,           -- [int] 编码提示区高度
@@ -71,6 +70,7 @@ local gs = style {
       "PlangothicP1-Regular.otf", "PlangothicP2-Regular.otf"
     },
     candidate_size = 19,
+    candidate_label_size = 15,
     comment_size = 8,
     key_size = 19,
     key_long_size = 16,

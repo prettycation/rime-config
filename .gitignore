@@ -10,6 +10,8 @@
 /downloads/
 /LyraIME-nightly*.zip
 /LyraIME-nightly*.zip.sha256
+/BambooIME-nightly*.zip
+/BambooIME-nightly*.zip.sha256
 
 # Generated font metadata
 /themes/fonts/FONT_SOURCES.json
