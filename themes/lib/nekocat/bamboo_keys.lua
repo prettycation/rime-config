@@ -7,5 +7,5 @@ return {
   BambooOcr = { label = "识字", text = "BambooOcr" },
   BambooAiPanel = { label = "AI", text = "BambooAiPanel" },
   BambooVoiceAi = { label = "语音", text = "BambooVoiceAi" },
-  BambooKeyPanel = { label = "快捷键", text = "BambooKeyPanel" }
+  BambooKeyPanel = { label = "功能面板", text = "BambooKeyPanel" }
 }

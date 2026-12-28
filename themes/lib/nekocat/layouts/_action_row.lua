@@ -69,7 +69,7 @@ return function(opts)
       key(merge(S.switch, key {
         click = opts.mode_switch and "ModeSwitch" or "Keyboard45Eng",
         label_symbol = { { text = "ic@keyboard_settings_outline" } },
-        long_click = "KeyboardList",
+        long_click = "BambooKeyPanel",
         hint = { { text = "ic@web" } },
         swipe_down = "IMESwitch",
         has_menu = "Escape",
