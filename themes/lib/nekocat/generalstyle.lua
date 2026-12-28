@@ -4,8 +4,8 @@
 -- ========================================================================
 local gs = style {
   -- 键盘
-  horizontal_gap = 4,                         -- [int] 键水平间距 (px)
-  vertical_gap = 2,                           -- [int] 键盘行距 (px)
+  horizontal_gap = 5,                         -- [int] 键水平间距 (px)
+  vertical_gap = 6,                           -- [int] 键盘行距 (px)
   round_corner = 6,                           -- [float] 按键圆角半径
   content_padding = 4,                        -- [int] 裁切边距
   key_border = 0,                             -- [int] 按键边框宽度

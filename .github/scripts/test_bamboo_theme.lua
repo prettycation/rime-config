@@ -99,5 +99,5 @@ local function validate(path, height)
   print(path .. ": " .. count(ks) .. " layouts, " .. second .. " second-code, " .. third .. " third-code, 2 palettes")
 end
 
-validate("themes/NekoCatppuccin.lua", 270)
+validate("themes/NekoCatppuccin.lua", 300)
 validate("themes/NekoCatppuccinPad.lua", 295)
