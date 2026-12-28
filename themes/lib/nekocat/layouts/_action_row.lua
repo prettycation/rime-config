@@ -6,6 +6,7 @@ local S = safe_require("nekocat.colors._key_colors")
 local func_key_text_size = safe_require("nekocat.font_offset").func_key_text_size
 local extra_style = key {
   key_text_size = 20,
+  key_shadow_radius = 0,
   key_back_color = "0x00",
   hilited_key_back_color = "0x00",
   key_border_color = "0x00"

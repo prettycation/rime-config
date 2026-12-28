@@ -5,6 +5,7 @@ local settings = key {
   key_text_size = 42,
   symbol_text_size = 11,
   key_border_color = "0x00",
+  key_shadow_radius = 0,
   key_back_color = "0x00"
 }
 
