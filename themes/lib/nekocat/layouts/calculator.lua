@@ -7,7 +7,7 @@ local keyboard = keyboard {
   ascii_mode = false,
   label_transform = "NONE",
   lock = false,
-  key_symbol_offset_y = -4,
+  key_symbol_offset_y = -2,
   key_text_offset_y = 1,
   rows = {
     row {
@@ -81,7 +81,8 @@ local keyboard = keyboard {
         key(merge(S.enter, { click = "Enter", key_text_size = 20 })),
         key { spacer = true, width = 0.02 }
       }
-    }
+    },
+    safe_require("nekocat.layouts._extra_row")
   }
 }
 

@@ -1,13 +1,14 @@
----@type KeyColorStyles
-local S = safe_require("nekocat.colors._key_colors")
-
 local settings = key {
   key_text_size = 42,
   symbol_text_size = 11,
   key_border_color = "0x00",
   key_shadow_radius = 0,
-  key_back_color = "0x00"
+  key_back_color = "0x00",
+  hilited_key_back_color = "key_back_color"
 }
+
+-- 灵韵第三排键盘字形的可见宽度约为前两排的 5/6，苍竹功能图标会占满字框。
+local shortcuts = merge(settings, { key_text_size = 35 })
 
 local keyboard = keyboard {
   name = "设置与导航",
@@ -45,14 +46,15 @@ local keyboard = keyboard {
       height = 0.3,
       keys = {
         key { spacer = true, width = 0.1 },
-        key(merge(settings, key { click = "Schemaflypy", hint = { { text = "小鹤" } } })),
-        key(merge(settings, key { click = "Keyboard7columns", hint = { { text = "小鹤7列" } } })),
-        key(merge(settings, key { click = "Schemaflypy18keys", hint = { { text = "小鹤18键" } } })),
-        key(merge(settings, key { click = "Schemaflypy14keys", hint = { { text = "小鹤14键" } } })),
-        key(merge(settings, key { click = "SchemaEnglish", hint = { { text = "English" } } })),
+        key(merge(shortcuts, key { click = "BambooKeyPanel", label = { { text = "ic@keyboard" } }, hint = { { text = "布局" } } })),
+        key(merge(shortcuts, key { click = "BambooHandwriting", label = { { text = "ic@draw" } }, hint = { { text = "手写" } } })),
+        key(merge(shortcuts, key { click = "BambooOcr", label = { { text = "ic@camera" } }, hint = { { text = "识字" } } })),
+        key(merge(shortcuts, key { click = "BambooEmoji", hint = { { text = "表情" } } })),
+        key(merge(shortcuts, key { click = "BambooAiPanel", label = { { text = "ic@robot" } }, hint = { { text = "助手" } } })),
         key { spacer = true, width = 0.1 }
       }
-    }
+    },
+    safe_require("nekocat.layouts._extra_row")
   }
 }
 

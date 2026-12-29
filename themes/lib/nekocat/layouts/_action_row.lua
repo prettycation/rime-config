@@ -1,16 +1,10 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
--- 共享底部操作行，5 个基础键盘布局共用
+-- 共享空格操作行和底栏
 
 ---@type KeyColorStyles
 local S = safe_require("nekocat.colors._key_colors")
 local func_key_text_size = safe_require("nekocat.font_offset").func_key_text_size
-local extra_style = key {
-  key_text_size = 20,
-  key_shadow_radius = 0,
-  key_back_color = "0x00",
-  hilited_key_back_color = "0x00",
-  key_border_color = "0x00"
-}
+local extra = safe_require("nekocat.layouts._extra_row")
 
 ---@param opts { mode_switch: boolean? }
 ---@return { action: KeyboardRow, extra: KeyboardRow }
@@ -83,17 +77,6 @@ return function(opts)
         width = 0.15,
         key_text_size = func_key_text_size
       }))
-    }
-  }
-
-  local extra = row {
-    height = 0.09,
-    keys = {
-      key(merge(extra_style, { click = "IMESwitch", width = 0.17 })),
-      key(merge(extra_style, { click = "AltLeft", width = 0.1 })),
-      key(merge(extra_style, { click = "SlideCursor" })),
-      key(merge(extra_style, { click = "AltRight", width = 0.1 })),
-      key(merge(extra_style, { click = "WindowClipboard", width = 0.17 }))
     }
   }
 

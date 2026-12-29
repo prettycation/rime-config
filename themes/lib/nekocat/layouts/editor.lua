@@ -30,7 +30,7 @@ local keyboard = keyboard {
       keys = {
         key { label = { { text = "符号" } }, click = "LiquidHistory" },
         key(merge(S.func, { click = "Left" })),
-        key { label = { { text = "ic@select_compare" } }, click = "Shift" },
+        key(merge(S.shift, { label = { { text = "ic@select_compare" } }, click = "Shift" })),
         key(merge(S.func, { click = "Right" })),
         key { label = { { text = "退格" } }, click = "BackSpace" }
       }
@@ -53,7 +53,8 @@ local keyboard = keyboard {
         key { label = { { text = "计算" } }, click = "KeyboardCalculator" },
         key(merge(S.enter, { label = { { text = "回车" } }, click = "Enter", key_text_size = 18 }))
       }
-    }
+    },
+    safe_require("nekocat.layouts._extra_row")
   }
 }
 

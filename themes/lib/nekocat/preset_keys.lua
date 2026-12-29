@@ -71,22 +71,18 @@ local pk = {
 
   -- 键盘切换
   KeyboardDefault    = { label = "ic@keyboard", send = "Eisu_toggle", select = ".default" },             -- 默认键盘
+  KeyboardPrevious   = { label = "中", send = "Eisu_toggle", select = ".previous" },                    -- 返回来源布局
   KeyboardPrior      = { label = "ic@page_previous", send = "Eisu_toggle", select = ".prior" },          -- 上一个键盘
   KeyboardNext       = { label = "ic@page_next", send = "Eisu_toggle", select = ".next" },               -- 下一个键盘
   KeyboardCalculator = { label = "ic@calculator_variant", send = "Eisu_toggle", select = "calculator" }, -- 计算器键盘
   KeyboardEditor     = { label = "ic@square_edit_outline", send = "Eisu_toggle", select = "editor" },    -- 编辑键盘
   KeyboardNumber     = { label = "ic@numeric", send = "Eisu_toggle", select = "number" },                -- 数字键盘
   KeyboardSettings   = { label = "ic@cogs", send = "Eisu_toggle", select = "settings" },                 -- 设置键盘
-  Keyboard45Eng      = { label = "\u{F840}", send = "Eisu_toggle", select = "english" },                 -- 英文布局
+  Keyboard45Eng      = { label = "\u{F840}", send = "Eisu_toggle", select = "wanxiang_english" },        -- 英文布局
   KeyboardT9Number   = { label = "ic@numeric", send = "Eisu_toggle", select = "t9_number" },             -- T9 用数字
   Keyboardl17keys    = { label = "\u{F845}", send = "Eisu_toggle", select = "wanxiang_l17keys" },        -- 乱序 17
-  Keyboard7columns   = { label = "\u{F842}", send = "Eisu_toggle", select = "wanxiang_flypy_26keys" },   -- 小鹤 7 列布局
 
   -- 方案切换
-  SchemaEnglish      = { label = "\u{F840}", command = "set_schema", option = "wanxiang_english" },      -- 万象英文
-  Schemaflypy        = { label = "\u{F842}", command = "set_schema", option = "wanxiang_flypy" },        -- 万象小鹤
-  Schemaflypy18keys  = { label = "\u{F844}", command = "set_schema", option = "wanxiang_flypy_18keys" }, -- 万象小鹤 18 键
-  Schemaflypy14keys  = { label = "\u{F846}", command = "set_schema", option = "wanxiang_flypy_14keys" }, -- 万象小鹤 14 键
   Schemal17keys      = { label = "\u{F845}", command = "set_schema", option = "wanxiang_l17keys" },      -- 万象乱序 17
   Schemayoemin       = { label = "\u{F847}", command = "set_schema", option = "wanxiang_yoemin" },       -- 鸢鸣万象
   Schemalssp         = { label = "\u{F847}", command = "set_schema", option = "triple_pinyin_lssp" },    -- 李氏三拼

@@ -70,9 +70,17 @@ Nightly 是滚动更新的预发布版本：同一个 `bamboo-nightly` 标签会
 
 正常组装的方案包中应包含 `default.yaml` 和对应的 `*.schema.yaml`。若应用无法识别方案包，先检查是否误用了源码 ZIP、漏解压资源，或目录多嵌套了一层。
 
-主题需选择用户目录中的 `NekoCatppuccin` 或 `NekoCatppuccinPad`（同名用户主题优先于内置主题），选择灰白或灰黑；如始终使用灰黑，关闭跟随系统明暗模式并选择 `default_dark`。组装包已包含字体，不需要另外下载思无邪背景。若曾在苍竹主题样式页编辑同名主题，先备份并在应用内恢复主题默认样式，防止旧 JSON 覆盖层影响结果。
+在用户目录中选择 `NekoCatppuccin` 或 `NekoCatppuccinPad`，再选灰白或灰黑。同名用户主题优先于内置主题。若始终使用灰黑，关闭跟随系统明暗模式并选择 `default_dark`。组装包已包含字体和键帽背景图。若曾在苍竹主题样式页编辑同名主题，先备份并在应用内恢复主题默认样式，防止旧 JSON 覆盖层影响结果。
 
-迁移时建议使用独立的苍竹用户目录，不要将灵韵整个目录直接覆盖过去。先验证部署、输入和字形，再另行迁移用户词典与自定义短语；不要在首次验证时使用苍竹的自动拼写方案向导覆盖本仓库自定义拼写规则。旧灵韵目录及其用户词典保持不变。
+### 4. 用苍竹的方案工具更新已有配置
+
+在 `Documents/BambooIME/.bamboo-sources.json` 的 `sources` 数组里为 `prettycation/rime-config` 添加两个 Git 源。两项均使用 `host=github.com`、`branch=main`，万象的 `id` 和 `root` 均为 `wanxiang`，鸢鸣均为 `yoemin`。请保留已有的自定义源。苍竹 v4.2.4 的首页状态无法可靠追踪这两个自定义源，请在「首页 → 方案工具 → 方案库」手动检查。
+
+- 更新个人配置时，选对应的个人源和「增量拉取」，目标保留对应的方案子目录。检查差异后只勾需要的文件，保留本地短语，完成后重新部署。苍竹会跳过 `default.custom.yaml`。源码分支只存放个人配置，不能用它单独安装完整方案。
+- 更新完整方案和词库时，先备份，将目标改为 `Documents/BambooIME` 根目录，选择「Release 包」中的 `bamboo-nightly` → `BambooIME-nightly.zip`。苍竹 v4.2.4 每次先下载整个压缩包，再用 SHA-256 比较本地文件。选「A 保持仓库路径」，只勾 `shared/`、`wanxiang/` 或 `yoemin/` 下需要新增或替换的文件，取消勾选本地主题、个人短语和自定义补丁。选择「备份后覆盖」并重新部署。**不要清空目标目录**。下次使用 Git 增量拉取前将目标切回方案子目录。
+- 方案工具会过滤 PNG 文件。更新带九宫格图的主题时，请单独核对并合并 `themes/`，避免覆盖本地主题修改。
+
+迁移时建议使用独立的苍竹用户目录，保留原灵韵目录及用户词典。先验证默认 26 键的部署、输入和字形，再迁移用户词典与自定义短语。需要自动切换合键时，按下文说明配置万象向导，完成后核对两份补丁和启用的方案。
 
 PR 验证通过后，可从对应 Actions 的 `BambooIME-preview` artifact 下载完整测试 ZIP（外层 artifact ZIP 需先解压）；无需等正式发布，也不会影响 WebDAV。
 
@@ -98,6 +106,7 @@ PR 验证通过后，可从对应 Actions 的 `BambooIME-preview` artifact 下�
 ├── wanxiang/
 │   ├── default.custom.yaml             # 启用方案、候选数量等
 │   ├── wanxiang_pro.custom.yaml        # 万象 Pro 个人定制
+│   ├── wanxiang_algebra.custom.yaml    # 小鹤提权和直接辅助飞键
 │   ├── wanxiang_abbrev.custom.yaml     # 简码方案拼写与词典配置
 │   ├── wanxiang_english.custom.yaml    # 万象英文定制
 │   └── …                              # 上游方案与配套资源；构建补齐
@@ -110,6 +119,7 @@ PR 验证通过后，可从对应 Actions 的 `BambooIME-preview` artifact 下�
     ├── NekoCatppuccin.lua
     ├── NekoCatppuccinPad.lua
     ├── lib/nekocat/
+    ├── backgrounds/nekocat/           # 灰白和灰黑九宫格图
     ├── fonts/
     └── doc/theme-dsl.lua
 ```
@@ -120,23 +130,20 @@ PR 验证通过后，可从对应 Actions 的 `BambooIME-preview` artifact 下�
 
 ### 万象 Pro：小鹤双拼 + 魔改墨奇辅码
 
-主要配置见 [`wanxiang/wanxiang_pro.custom.yaml`](wanxiang/wanxiang_pro.custom.yaml)。
-
-当前拼写规则依次组合小鹤双拼、个人提权规则、直接辅助与飞键规则：
+请同时更新 [`wanxiang_pro.custom.yaml`](wanxiang/wanxiang_pro.custom.yaml) 和 [`wanxiang_algebra.custom.yaml`](wanxiang/wanxiang_algebra.custom.yaml)。前者保留苍竹管理的转写顺序，后者把个人规则追加到相应的转写节点。默认 26 键配置如下。
 
 ```yaml
 patch:
   speller/algebra:
     __patch:
       - wanxiang_algebra:/pro/小鹤双拼
-      - 小鹤双拼提权
       - wanxiang_algebra:/pro/直接辅助
-      - 小鹤双拼飞键
+      - wanxiang_algebra:/26jian
 ```
 
 “直接辅助”允许在拼音编码后直接追加辅助码；它与需要 `/` 引导的“间接辅助”不同。具体拆分以所用词库和 [momo 的改码说明](https://github.com/yuanz-12/momo) 为准，规则原理参考[万象辅助码文档](https://amzxyz.github.io/rime-wanxiang/doc/aux_code/)。
 
-“小鹤双拼提权”和“小鹤双拼飞键”定义在同一配置文件末尾。飞键使用派生规则增加替代编码，例如 `cv → ck`、`jp → jf`。文件中还保留了自然码提权规则块，但当前拼写链没有引用它。
+小鹤提权追加到 `pro/小鹤双拼/__append/+`，先于直接辅助执行。飞键追加到 `pro/直接辅助/__append/+`，增加 `cv → ck`、`jp → jf` 等替代编码，也会影响这个方案包内共用 Pro 直接辅助的其他双拼。原有自然码提权规则保留在 Pro 补丁中，当前拼写链没有引用它。升级时请移除旧版转写列表中单独引用的提权和飞键，避免重复应用。
 
 主要定制如下：
 
@@ -182,7 +189,7 @@ patch:
 | `-` / `=`                 | Pro、英文中映射为向前／向后翻页，分别受 `paging` / `has_menu` 条件限制 |
 | `Shift_L` / `Shift_R`     | 两个方案包的默认配置设为 `commit_code`                                 |
 | `speller/delimiter: "':"` | 调整分词符配置；不要把单引号三选与手动分词操作混淆                     |
-| `,`                       | Pro 的 `super_tips/tips_key` 设为逗号                                  |
+| `,`                       | Pro 提示上屏默认用逗号，由苍竹「万象拼音」管理                         |
 
 软键盘是否提供对应按键或手势，还取决于当前主题布局。
 
@@ -250,9 +257,19 @@ patch:
 
 主题包含候选区、工具栏、预设按键、文字键盘与符号面板。工具栏提供语音、剪贴板、编辑、撤销／重做、悬浮与单手模式等入口。长按底行的中英／键盘切换键可打开苍竹的「功能面板」。在设置键盘中长按「开关」或「设置」可访问符号、手写、OCR、AI 等苍竹面板。实际能力及权限由苍竹应用提供。
 
-文字键盘模块包括小鹤／自然码提示布局、部分多键位布局，以及鸢鸣万象和李氏三拼动态键盘。**主题中存在某种布局，不代表当前方案已经启用相应拼写规则；更换键盘外观不会自动把小鹤双拼变成李氏三拼。**
+「设置与导航」第三排提供布局、手写、识字、表情和助手。点击「布局」直接打开原生功能面板，收起后回到设置页，点左上角返回原键盘。要切换英文并记住来源布局，从中文键盘长按中英键选择 English，输入完点击「中」返回。
 
-只保留灰白（`default`）和灰黑（`default_dark`），沿用原候选文字强调色及主题尺寸，参考苍竹原生纯色绘制方式替换思无邪九宫格位图。灰黑键面和边框颜色为新的纯色近似值，并非原图逐像素复刻。李氏三拼原静态布局保留，另提供 `lssp_b1_dynamic` 可选动态布局，15 个第二码和 225 个第三码模板均保留。
+功能面板支持 26 键、26 键无数字行（Q 到 P 下滑输入 1 到 0）、14 键、18 键、四排七键、小鹤和英文。主题还保留自然码、鸢鸣万象和李氏三拼布局。**切换键盘外观不会自动启用对应的拼写规则。**
+
+万象 Pro 小鹤用户如需点按 14／18 键的双字母键，先备份方案，在「进阶 → 万象拼音」确认小鹤双拼和直接辅助码，启用「自动布局切换」。从功能面板切换键位后，等待重新部署完成再输入。苍竹会将转写列表的末项切换为 `/14jian`、`/18jian` 或 `/26jian`。合键下个人简码的候选可能变化，回到 26 键后恢复原规则。更新时保留上面的两份补丁，并检查 `default.custom.yaml` 仍列有 `wanxiang_pro` 和 `wanxiang_english`。
+
+灰白（`default`）和灰黑（`default_dark`）的候选栏在收起和展开时均隐藏分隔线。全部文字键盘布局共用底栏，可切换输入法、左右移动光标、滑动定位和打开剪贴板。李氏三拼保留静态布局和 `lssp_b1_dynamic` 动态布局，包含 15 个第二码和 225 个第三码模板。
+
+键帽和候选栏使用仓库脚本绘制的 Android 九宫格图，存放在 `themes/backgrounds/nekocat/light/` 和 `dark/`。图片自带底边，主题关闭额外的键框与投影。维护者可用 Node.js 22.2 或更高版本运行 `node .github/scripts/generate_bamboo_keycaps.mjs --check` 核对 12 张图片，去掉 `--check` 可重新生成。
+
+灰黑功能面板的选中色采用 Catppuccin Mocha 红（`#F38BA8`）。候选词、注释和剪贴板的强调色保留 `#FF6666`。
+
+苍竹 v4.2.4 的手写画布和原生面板共用全局键面颜色。这里保留纯色，避免画布和功能面板偏色。手写工具键的底边和功能面板「收起」按钮的颜色由客户端控制，主题无法单独修改。
 
 定制入口：
 
@@ -317,7 +334,7 @@ Nightly 仅在 `main` 分支发布：定时运行、推送到 `main`，或手动
 
 推荐修改对应的 `*.custom.yaml`，尽量不直接修改工作流下载的方案本体。参考[万象自定义配置文档](https://amzxyz.github.io/rime-wanxiang/doc/schema_custom/)与 [Patch 方法论](https://amzxyz.github.io/rime-wanxiang/doc/patch方法论/)。
 
-一个文件保留一个顶层 `patch:`；新增内容合并到已有节点下。像“小鹤双拼提权”这样的可复用规则块可以位于 `patch:` 之外，再通过 `__patch` 引用。`default.custom.yaml` 与方案的 `.custom.yaml` 各自补丁到对应原文件，并不是一条简单的“全局优先级链”。
+一个文件保留一个顶层 `patch:`，新增内容合并到已有节点下。苍竹会重写 `BambooIME managed` 标记内的内容，个人提权与飞键请在 `wanxiang_algebra.custom.yaml` 中调整。`default.custom.yaml` 与方案的 `.custom.yaml` 分别应用到对应的原文件。
 
 | 现象                       | 优先检查                                                                         |
 | -------------------------- | -------------------------------------------------------------------------------- |
