@@ -58,8 +58,8 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq lua5.4 jq unzip curl zip file
 
-      - name: Validate Lua themes and layouts
-        run: lua5.4 .github/scripts/test_bamboo_theme.lua
+      - name: Generate nine-patches and validate BambooIME themes
+        run: bash .github/scripts/build_bamboo_theme.sh
 
       - name: Install rclone
         run: |

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Node >= 22.2. Regenerate with node .github/scripts/generate_bamboo_keycaps.mjs
-// or pass --check to verify the checked-in assets without writing anything.
+// or pass --check to verify generated files without writing anything.
 import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { crc32, deflateSync, inflateSync } from 'node:zlib';

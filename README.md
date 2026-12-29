@@ -37,7 +37,7 @@
 sha256sum -c BambooIME-nightly.zip.sha256
 ```
 
-仓库主要保存个人定制文件，方案本体、Lua 脚本、词库和模型由 Actions 补齐。GitHub 的 **Code → Download ZIP** 和 Release 中自动生成的 **Source code** 都不等同于 `BambooIME-nightly.zip`，不能据此认为运行资源已经完整。
+仓库主要保存个人定制文件和主题绘图源码。Actions 会生成主题图片，并补齐方案本体、Lua 脚本、词库、模型和字体。GitHub 的 **Code → Download ZIP** 和 Release 中自动生成的 **Source code** 只包含源码，安装时请使用 `BambooIME-nightly.zip`。
 
 Nightly 是滚动更新的预发布版本：同一个 `bamboo-nightly` 标签会被重建，不是历史版本存档。旧灵韵 [Nightly](https://github.com/prettycation/rime-config/releases/tag/nightly) 与原 WebDAV 目录保留；首次正式发布时创建 `lyraime-final` 源码标签。建议保留最近一次正常使用的压缩包，方便回退。
 
@@ -265,7 +265,14 @@ patch:
 
 灰白（`default`）和灰黑（`default_dark`）的候选栏在收起和展开时均隐藏分隔线。全部文字键盘布局共用底栏，可切换输入法、左右移动光标、滑动定位和打开剪贴板。李氏三拼保留静态布局和 `lssp_b1_dynamic` 动态布局，包含 15 个第二码和 225 个第三码模板。
 
-键帽和候选栏使用仓库脚本绘制的 Android 九宫格图，存放在 `themes/backgrounds/nekocat/light/` 和 `dark/`。图片自带底边，主题关闭额外的键框与投影。维护者可用 Node.js 22.2 或更高版本运行 `node .github/scripts/generate_bamboo_keycaps.mjs --check` 核对 12 张图片，去掉 `--check` 可重新生成。
+键帽和候选栏使用 Android 九宫格图。图片自带底边，主题关闭额外的键框与投影。Git 只保存[绘图源码](.github/scripts/generate_bamboo_keycaps.mjs)。PR 预览和正式发布都会在主题测试前生成 12 张 `.9.png`，随主题分发到预览包、Nightly 和 WebDAV。
+
+从源码使用主题时，请在仓库根目录用 Node.js 22.2 或更高版本运行以下命令。生成的图片位于 `themes/backgrounds/nekocat/light/` 和 `themes/backgrounds/nekocat/dark/`，Git 会自动忽略它们。修改配色、圆角或底边后，重新运行生成命令即可。
+
+```sh
+node .github/scripts/generate_bamboo_keycaps.mjs
+node .github/scripts/generate_bamboo_keycaps.mjs --check
+```
 
 灰黑功能面板的选中色采用 Catppuccin Mocha 红（`#F38BA8`）。候选词、注释和剪贴板的强调色保留 `#FF6666`。
 
