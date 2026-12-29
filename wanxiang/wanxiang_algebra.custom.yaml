@@ -1,0 +1,5 @@
+patch:
+  # 苍竹自动切换布局会重写主方案的转写列表。小鹤提权要先于直接辅助。
+  pro/小鹤双拼/__append/+:
+    - derive/^(.*?)(\d?);(bl|dx|df|eg|fn|kw|ny|tw|vw|yd|rx|fs|ix)$/$1$3/
+    - derive/^(.*?)(\d?);.*?,(bl|dx|df|eg|fn|kw|ny|tw|vw|yd|rx|fs|ix)$/$1$3/

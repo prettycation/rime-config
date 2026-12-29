@@ -25,10 +25,8 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq lua5.4 jq unzip curl zip file
-      - name: Validate Lua themes and layouts
-        run: |
-          find themes/lib -name '*.lua' -print0 | xargs -0 -n1 luac5.4 -p
-          lua5.4 .github/scripts/test_bamboo_theme.lua
+      - name: Generate nine-patches and validate BambooIME themes
+        run: bash .github/scripts/build_bamboo_theme.sh
       - name: Test font downloader
         run: python3 -m unittest discover -s .github/scripts -p 'test_sync_fonts.py' -v
       - name: Assemble full configuration (read only)

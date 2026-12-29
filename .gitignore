@@ -13,6 +13,9 @@
 /BambooIME-nightly*.zip
 /BambooIME-nightly*.zip.sha256
 
+# Generated NekoCatppuccin nine-patches
+/themes/backgrounds/nekocat/*/*.9.png
+
 # Generated font metadata
 /themes/fonts/FONT_SOURCES.json
 /themes/fonts/FONT_NOTICES.md

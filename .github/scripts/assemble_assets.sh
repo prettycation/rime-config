@@ -191,6 +191,9 @@ mkdir -p "$SHA_DIR"
 cp "$versions_backup" "$VERSIONS_FILE"
 rm -f "$versions_backup"
 
+# Check the generated images after restoring tracked files, before WebDAV or ZIP.
+node .github/scripts/generate_bamboo_keycaps.mjs --check
+
 # Assemble fonts after restoring tracked configuration.
 FONT_RESULT=$(mktemp)
 python3 .github/scripts/sync_fonts.py \
