@@ -12,7 +12,7 @@
 
 | 部分        | 内容                                                               |
 | ----------- | ------------------------------------------------------------------ |
-| `wanxiang/` | 万象 Pro ：小鹤双拼、小鹤提权与飞键；另启用万象英文方案            |
+| `wanxiang/` | 万象 Pro 使用小鹤双拼和小鹤提权，另启用万象英文方案                |
 | `yoemin/`   | 鸢鸣万象                                                           |
 | `shared/`   | 扩展词典入口、Pro 词库、尖音词库、额外词库、万象语言模型与共享配置 |
 | `themes/`   | NekoCatppuccin / NekoCatppuccinPad 主题、Lua 模块及字体  |
@@ -106,7 +106,7 @@ PR 验证通过后，可从对应 Actions 的 `BambooIME-preview` artifact 下�
 ├── wanxiang/
 │   ├── default.custom.yaml             # 启用方案、候选数量等
 │   ├── wanxiang_pro.custom.yaml        # 万象 Pro 个人定制
-│   ├── wanxiang_algebra.custom.yaml    # 小鹤提权和直接辅助飞键
+│   ├── wanxiang_algebra.custom.yaml    # 小鹤双拼提权
 │   ├── wanxiang_abbrev.custom.yaml     # 简码方案拼写与词典配置
 │   ├── wanxiang_english.custom.yaml    # 万象英文定制
 │   └── …                              # 上游方案与配套资源；构建补齐
@@ -130,7 +130,7 @@ PR 验证通过后，可从对应 Actions 的 `BambooIME-preview` artifact 下�
 
 ### 万象 Pro：小鹤双拼 + 魔改墨奇辅码
 
-请同时更新 [`wanxiang_pro.custom.yaml`](wanxiang/wanxiang_pro.custom.yaml) 和 [`wanxiang_algebra.custom.yaml`](wanxiang/wanxiang_algebra.custom.yaml)。前者保留苍竹管理的转写顺序，后者把个人规则追加到相应的转写节点。默认 26 键配置如下。
+请同时更新 [`wanxiang_pro.custom.yaml`](wanxiang/wanxiang_pro.custom.yaml) 和 [`wanxiang_algebra.custom.yaml`](wanxiang/wanxiang_algebra.custom.yaml)。前者由苍竹管理拼写规则的顺序，后者只为小鹤双拼添加提权规则。默认 26 键配置如下。
 
 ```yaml
 patch:
@@ -143,7 +143,7 @@ patch:
 
 “直接辅助”允许在拼音编码后直接追加辅助码；它与需要 `/` 引导的“间接辅助”不同。具体拆分以所用词库和 [momo 的改码说明](https://github.com/yuanz-12/momo) 为准，规则原理参考[万象辅助码文档](https://amzxyz.github.io/rime-wanxiang/doc/aux_code/)。
 
-小鹤提权追加到 `pro/小鹤双拼/__append/+`，先于直接辅助执行。飞键追加到 `pro/直接辅助/__append/+`，增加 `cv → ck`、`jp → jf` 等替代编码，也会影响这个方案包内共用 Pro 直接辅助的其他双拼。原有自然码提权规则保留在 Pro 补丁中，当前拼写链没有引用它。升级时请移除旧版转写列表中单独引用的提权和飞键，避免重复应用。
+小鹤提权追加到 `pro/小鹤双拼/__append/+`，先于直接辅助执行。苍竹自动切换 14、18 和 26 键时会重写上面的列表，单独保存的小鹤提权规则会继续生效。
 
 主要定制如下：
 
@@ -341,7 +341,7 @@ Nightly 仅在 `main` 分支发布：定时运行、推送到 `main`，或手动
 
 推荐修改对应的 `*.custom.yaml`，尽量不直接修改工作流下载的方案本体。参考[万象自定义配置文档](https://amzxyz.github.io/rime-wanxiang/doc/schema_custom/)与 [Patch 方法论](https://amzxyz.github.io/rime-wanxiang/doc/patch方法论/)。
 
-一个文件保留一个顶层 `patch:`，新增内容合并到已有节点下。苍竹会重写 `BambooIME managed` 标记内的内容，个人提权与飞键请在 `wanxiang_algebra.custom.yaml` 中调整。`default.custom.yaml` 与方案的 `.custom.yaml` 分别应用到对应的原文件。
+一个文件保留一个顶层 `patch:`，新增内容合并到已有节点下。苍竹会重写 `BambooIME managed` 标记内的内容，小鹤提权请在 `wanxiang_algebra.custom.yaml` 中调整。`default.custom.yaml` 与方案的 `.custom.yaml` 分别应用到对应的原文件。
 
 | 现象                       | 优先检查                                                                         |
 | -------------------------- | -------------------------------------------------------------------------------- |
